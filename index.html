@@ -99,7 +99,7 @@ h1 .l2{font-style:italic;padding-left:.42em}
 .h-quote cite{display:block;font:500 13px/1 var(--sans);font-style:normal;color:var(--mu);margin-top:14px}
 .h-sub{color:#d3ccca;margin-top:22px;max-width:44ch}
 .h-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.h-main{aspect-ratio:788/1400;max-height:calc(100svh - var(--hh) - 110px);width:100%;object-fit:cover;object-position:50% 30%}
+.h-main{aspect-ratio:788/1400;max-height:calc(100svh - var(--hh) - 110px);width:100%;object-fit:cover;object-position:50% 50%}
 .h-pic1{position:relative;margin-left:auto;width:86%}
 .h-pic1::after{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1px solid rgba(210,211,216,.35);z-index:-1}
 .h-pic2{position:absolute;left:0;bottom:0;width:40%;border:8px solid var(--bg);aspect-ratio:4/5;object-fit:cover}
@@ -491,6 +491,75 @@ h1 .l2,h2 em,.f-big em{font-weight:400}
 }
 @media (max-width:560px){.ig{width:42px}}
 
+/* === 05.12: Ideen (Schalter an/aus) === */
+html:not(.ideas) .idea{display:none!important}
+html.ideas .no-idea{display:none!important}
+/* 1) Nagel */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.h-title{position:relative}
+.nail{position:absolute;left:calc(100% + 14px);bottom:0;width:clamp(110px,9vw,160px);z-index:2;aspect-ratio:600/894;overflow:hidden;border-radius:999px 999px 18px 18px;box-shadow:0 24px 50px -24px rgba(0,0,0,.7),0 0 0 1px rgba(225,227,233,.35);--p:0}
+.nail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.nail .n2{-webkit-mask-image:linear-gradient(to top,#000 calc(var(--p)*100% - 14%),transparent calc(var(--p)*100%));mask-image:linear-gradient(to top,#000 calc(var(--p)*100% - 14%),transparent calc(var(--p)*100%))}
+@supports (animation-timeline: scroll()){
+  .nail{animation:vbPaint linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+  @keyframes vbPaint{from{--p:0}to{--p:1.15}}
+}
+@media (prefers-reduced-motion:reduce){.nail{animation:none!important;--p:.55!important}}
+@media (max-width:1100px) and (min-width:861px){.nail{left:auto;right:0;width:96px}}
+@media (max-width:860px){.nail{left:auto;right:0;bottom:auto;top:46px;width:84px}}
+@media (max-width:380px){.nail{width:70px}}
+/* 2) Strähne aus dem y */
+.hero .wrap{position:relative}
+.strand{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.strand path{fill:none;stroke:url(#strandG);stroke-width:2;stroke-linecap:round;stroke-dashoffset:var(--L,0);animation:vbDraw 2.2s .5s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes vbDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.strand path{animation:none;stroke-dashoffset:0}}
+@media (max-width:1100px){.strand{display:none}}
+/* 3) Vergleichsregler */
+.cmp{position:relative;margin-top:clamp(24px,4vh,44px);aspect-ratio:3/2;max-height:min(640px,calc(var(--vh) - 40px));width:100%;overflow:hidden;border:1px solid transparent;background:linear-gradient(#111,#111) padding-box,var(--metal) border-box;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .cmp-b{clip-path:inset(0 0 0 var(--x))}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.cmp-line i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(14,13,16,.7);border:1.5px solid #fff;backdrop-filter:blur(6px)}
+.cmp-line i::before,.cmp-line i::after{content:"";position:absolute;top:50%;width:8px;height:8px;border:solid #fff;border-width:0 0 1.5px 1.5px;margin-top:-4px}
+.cmp-line i::before{left:12px;transform:rotate(45deg)}.cmp-line i::after{right:12px;transform:rotate(-135deg)}
+.cmp-l,.cmp-r{position:absolute;bottom:16px;font:italic 400 clamp(24px,2.6vw,38px)/1 var(--serif);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5);pointer-events:none}
+.cmp-l{left:20px}.cmp-r{right:20px}
+.cmp-ki{position:absolute;top:10px;right:12px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75);pointer-events:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.cmp input:focus-visible+*{outline:none}
+.cmp:focus-within{outline:2px solid var(--si);outline-offset:3px}
+html.ideas .path figure{display:none}
+html.ideas .path{flex-direction:column}
+html.ideas .paths{margin-top:clamp(14px,2vw,22px)}
+@media (max-width:700px){.cmp{aspect-ratio:4/5}.cmp img{object-position:50% 50%}}
+/* 4) Lackfläschchen */
+.sw button .bt{display:none}
+html.ideas .sw.bottles button{width:34px;height:52px;border-radius:0;background:none;box-shadow:none;overflow:visible}
+html.ideas .sw.bottles button .bt{display:block;width:100%;height:100%;overflow:visible;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.bt .cap{transform-origin:17px 15px;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.bt .cap rect:first-child{fill:#1d1c21;stroke:rgba(255,255,255,.35);stroke-width:.8}
+.bt .neck{fill:rgba(220,222,228,.45)}
+.bt .glass{fill:rgba(255,255,255,.10);stroke:rgba(255,255,255,.55);stroke-width:1}
+.bt .hl{fill:rgba(255,255,255,.55)}
+html.ideas .sw.bottles button:hover{transform:none}
+html.ideas .sw.bottles button:hover .bt{transform:translateY(-2px)}
+html.ideas .sw.bottles button[aria-pressed="true"]{box-shadow:none}
+html.ideas .sw.bottles button[aria-pressed="true"] .bt{transform:translateY(-7px)}
+html.ideas .sw.bottles button[aria-pressed="true"] .cap{transform:rotate(-16deg) translateY(-1px)}
+html.ideas .sw.bottles button[aria-pressed="true"]::before{content:"";position:absolute;left:4px;right:4px;bottom:-6px;height:2px;border-radius:2px;background:var(--si)}
+html.ideas .sw.bottles{padding-top:8px;gap:12px}
+html.ideas .sw.bottles button.adapt::after{top:12px;right:-2px}
+@media (max-width:860px){html.ideas #seg-col{grid-template-columns:repeat(5,42px);row-gap:16px}html.ideas .sw.bottles button{width:42px;height:56px}}
+/* 6) Komplett-Look */
+.look{margin-top:clamp(14px,2vw,28px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(20px,2.6vw,36px);border:1px solid transparent;background:linear-gradient(var(--s1),var(--s1)) padding-box,var(--metal) border-box;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.look h3{font:400 clamp(26px,2.6vw,38px)/1.08 var(--serif)}
+.look h3 em{font-style:italic}
+.look p{color:#cfd0d5;margin-top:10px}
+.look .gift{font:italic 400 19px/1.35 var(--serif);color:var(--si);margin-top:14px}
+.look-l{display:flex;justify-content:flex-end}
+@media (max-width:860px){.look{grid-template-columns:1fr}}
+
 /* === Umschalter Dunkel / Grau === */
 :root{--vb:36px;--hh:100px}
 .top{top:var(--vb);height:calc(var(--hh) - var(--vb))}
@@ -500,6 +569,8 @@ h1 .l2,h2 em,.f-big em{font-weight:400}
 .vw-a[aria-pressed="true"]{background:#f1f1f3;color:#111014}
 .vw-a:focus-visible{outline:2px solid var(--red2);outline-offset:-2px}
 @media (max-width:560px){.vw-l{display:none}}
+.vw-l2{margin-left:10px}
+@media (max-width:560px){.vw-a{padding:0 11px}}
 .vw-a{position:relative}.vw-a::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
 @media (max-width:860px){.vw-a{min-height:30px;line-height:30px;padding:0 16px}.vw-bar{transition:transform .3s}.top{transition:top .3s,background .3s}html.vw-off .vw-bar{transform:translateY(-100%)}html.vw-off .top{top:0}}
 </style>
@@ -552,6 +623,14 @@ body::before{background:#d7d7da url(img/silk_grey.webp) center/cover no-repeat}
 .past{color:#2f2c33}
 .tile{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.25)),#cfcfd3}
 .car-th button[aria-pressed="true"]{outline-color:#1c1a1f}
+.strand path{stroke:#6d7079}
+.nail{box-shadow:0 24px 50px -26px rgba(20,20,30,.5),0 0 0 1px rgba(28,26,31,.3)}
+.bt .cap rect:first-child{fill:#1c1a1f;stroke:rgba(0,0,0,.2)}
+.bt .neck{fill:rgba(28,26,31,.35)}
+.bt .glass{fill:rgba(255,255,255,.45);stroke:rgba(28,26,31,.45)}
+html.ideas .sw.bottles button[aria-pressed="true"]::before{background:#1c1a1f}
+.look p{color:#2f2c33}.look .gift{color:#4a4750}
+.cmp{background:linear-gradient(#ddd,#ddd) padding-box,var(--metal) border-box}
 
 .map svg path[fill="#2a252e"]{fill:#e2e1e5;stroke:rgba(60,62,72,.45)}
 .map svg path[fill="#323843"]{fill:#c3cad3;stroke:rgba(60,62,72,.25)}
@@ -565,13 +644,15 @@ body::before{background:#d7d7da url(img/silk_grey.webp) center/cover no-repeat}
 .vw-a{color:#1c1a1f}
 .vw-a[aria-pressed="true"]{background:#1c1a1f;color:#fff}
 </style>
-<script>try{if(/[?&]v=(grau|grey|hell)\b/.test(location.search))document.getElementById('thGrey').media='all'}catch(e){}</script>
+<script>try{if(/[?&]v=(grau|grey|hell)\b/.test(location.search))document.getElementById('thGrey').media='all';if(!/[?&]ideen=(aus|0|off)\b/.test(location.search))document.documentElement.classList.add('ideas')}catch(e){}</script>
 </head>
 <body>
 
 <div class="vw-bar" role="group" aria-label="Variante">
   <span class="vw-l" data-t="vwL">Variante wählen</span>
   <span class="vw-b"><button type="button" class="vw-a" data-theme="dark" aria-pressed="true" data-t="vwD">Dunkel</button><button type="button" class="vw-a" data-theme="grey" aria-pressed="false" data-t="vwG">Grau</button></span>
+  <span class="vw-l vw-l2" data-t="vwI">Ideen</span>
+  <span class="vw-b"><button type="button" class="vw-a vw-i" data-ideas="1" aria-pressed="true" data-t="vwOn">An</button><button type="button" class="vw-a vw-i" data-ideas="0" aria-pressed="false" data-t="vwOff">Aus</button></span>
 </div>
 <header class="top" id="top">
   <div class="wrap">
@@ -600,6 +681,8 @@ body::before{background:#d7d7da url(img/silk_grey.webp) center/cover no-repeat}
     <div class="h-title">
       <p class="h-eyebrow" data-t="eyebrow">Nail Artist · Zürich</p>
       <h1><span>Vi Bond</span><span class="l2 chrome">Style</span></h1>
+      <div class="nail idea" aria-hidden="true"><img class="n1" src="img/idea_nail_chrome.webp" alt="" width="600" height="894"><img class="n2" src="img/idea_nail_bordeaux.webp" alt="" width="600" height="894"></div>
+      <svg class="strand idea" aria-hidden="true"><defs><linearGradient id="strandG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d8088"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".55" stop-color="#9b9ea6"/><stop offset=".8" stop-color="#f1f2f5"/><stop offset="1" stop-color="#8a8d95"/></linearGradient></defs><path id="strandP" d=""/></svg>
     </div>
     <div class="h-pics">
       <div class="h-pic1"><img class="h-main" src="img/vb_018.webp" width="788" height="1400" alt="Silberne Chrome-Stilettos vor dem Gesicht – Arbeit von Vi Bond Style" data-ta="alt:altHero" fetchpriority="high"></div>
@@ -627,6 +710,14 @@ body::before{background:#d7d7da url(img/silk_grey.webp) center/cover no-repeat}
     <p class="kicker reveal"><b>01</b><span data-t="k1">Was darf es sein?</span></p>
     <h2 class="reveal" data-t="pathsH">Klassik – oder etwas <em>Interessanteres?</em></h2>
     <p class="both reveal"><span data-t="both">«Ich liebe beides.»</span></p>
+    <div class="cmp idea reveal" id="cmp" style="--x:50%">
+      <img src="img/idea_hand_classic.webp" alt="Dieselbe Hand: links klassisch Nude, rechts kreativ mit Chrome (KI-Visual)" data-ta="alt:altCmp" width="1536" height="1030" loading="lazy">
+      <img class="cmp-b" src="img/idea_hand_creative.webp" alt="" width="1536" height="1030" loading="lazy">
+      <span class="cmp-line" aria-hidden="true"><i></i></span>
+      <span class="cmp-l" data-t="classic">Klassik</span><span class="cmp-r" data-t="creative">Kreativ</span>
+      <small class="cmp-ki" data-t="ki">KI-Visual</small>
+      <input type="range" min="0" max="100" value="50" aria-label="Klassik – Kreativ" data-ta="aria-label:cmpAria">
+    </div>
     <div class="paths">
       <article class="path reveal">
         <figure><img src="img/vb_001.webp" width="675" height="1200" loading="lazy" alt="Klassische Babyboomer-Nägel in Mandelform" data-ta="alt:altClassic"><figcaption data-t="classic">Klassik</figcaption></figure>
@@ -684,10 +775,10 @@ body::before{background:#d7d7da url(img/silk_grey.webp) center/cover no-repeat}
         <div class="grp"><h4><span data-t="gLen">Länge</span></h4><div class="seg" id="seg-len"></div></div>
         <div class="grp" id="grp-form"><h4><span data-t="gForm">Form</span></h4><div class="seg" id="seg-form"></div></div>
         <div class="grp"><h4><span data-t="gFin">Design</span></h4><div class="seg" id="seg-fin"></div></div>
-        <div class="grp" id="grp-col"><h4><span data-t="gCol">Farbe</span><i id="colName"></i></h4><div class="sw" id="seg-col"></div></div>
+        <div class="grp" id="grp-col"><h4><span data-t="gCol">Farbe</span><i id="colName"></i></h4><div class="sw bottles" id="seg-col"></div></div>
         <div class="fr2 grp" id="grp-fr">
-          <div><h4><span data-t="gFb">Basis</span><i id="fbName"></i></h4><div class="sw" id="seg-fb"></div></div>
-          <div><h4><span data-t="gFt">Spitze</span><i id="ftName"></i></h4><div class="sw" id="seg-ft"></div></div>
+          <div><h4><span data-t="gFb">Basis</span><i id="fbName"></i></h4><div class="sw bottles" id="seg-fb"></div></div>
+          <div><h4><span data-t="gFt">Spitze</span><i id="ftName"></i></h4><div class="sw bottles" id="seg-ft"></div></div>
         </div>
         <div class="grp" id="grp-fx"><h4><span data-t="gFx">Effekt</span></h4><div class="seg" id="seg-fx"></div></div>
         <div class="grp" id="grp-dz"><h4><span data-t="gDz">Gold-Linien</span></h4><div class="seg" id="seg-dz"></div></div>
@@ -801,6 +892,15 @@ body::before{background:#d7d7da url(img/silk_grey.webp) center/cover no-repeat}
         </div>
       </div>
     </div>
+    <div class="look idea reveal">
+      <div>
+        <h3 data-t="lookH">Komplett-Look: <em>Nägel, Haare, Face Art</em></h3>
+        <p data-t="lookTx">Für Shootings und besondere Anlässe: Viktoria gestaltet auch Flechtfrisuren und Face Art. Fragen Sie per Direktnachricht nach dem ganzen Look.</p>
+        <p class="gift" data-t="gift">Als Geschenk? Fragen Sie Viktoria nach einem Gutschein.</p>
+      </div>
+      <div class="look-l"><a class="btn btn-red" href="https://ig.me/m/vi_bond_style" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-t="lookBtn">Nach dem Komplett-Look fragen</span></a>
+</div>
+    </div>
   </div>
 </section>
 </main>
@@ -829,7 +929,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ================= i18n ================= */
 const T={
 en:{nav1:'Work',nav2:'Design a set',nav3:'About Viktoria',nav4:'Training',nav5:'Book',
-eyebrow:'Nail Artist · Zurich',vwL:'Choose a version',vwD:'Dark',vwG:'Grey',city:'Zurich',mapCity:'Zurich',mapLake:'Lake Zurich',ariaNav:'Navigation',ariaFilter:'Filter',ariaGallery:'Gallery',st2h:'1st',chBb:'Baby boomer',chPedi:'Pedicure',fArt:'Nail art',faceArt:'Face art',st1:'years in nail artistry',st2:'place · Molfar Beauty Forum 2019',st3h:'Courses',st3:'for nail pros: basics &amp; advanced',
+eyebrow:'Nail Artist · Zurich',vwL:'Choose a version',vwD:'Dark',vwG:'Grey',vwI:'Ideas',vwOn:'On',vwOff:'Off',altCmp:'The same hand: classic nude on the left, creative chrome on the right (AI visual)',cmpAria:'Classic – Creative',ki:'AI visual',lookH:'The complete look: <em>nails, hair, face art</em>',lookTx:'For photo shoots and special occasions, Viktoria also does braids and face art. Send her a direct message and ask about the complete look.',gift:'Looking for a gift? Ask Viktoria about a gift voucher.',lookBtn:'Ask about the complete look',city:'Zurich',mapCity:'Zurich',mapLake:'Lake Zurich',ariaNav:'Navigation',ariaFilter:'Filter',ariaGallery:'Gallery',st2h:'1st',chBb:'Baby boomer',chPedi:'Pedicure',fArt:'Nail art',faceArt:'Face art',st1:'years in nail artistry',st2:'place · Molfar Beauty Forum 2019',st3h:'Courses',st3:'for nail pros: basics &amp; advanced',
 heroSub:'Manicure, nail design and training in Zurich — from classic nudes to couture stilettos.',ctaBook:'Book via Instagram',ctaSet:'Design your own set',
 k1:'First, the big question',pathsH:'Classic — or something <em>more interesting?</em>',both:'‘I love both.’',
 classic:'Classic',classicTx:'Nude, baby boomer, French and clean shapes — a manicure that keeps up with everyday life and still looks immaculate.',chipExpress:'Express extensions',
@@ -850,8 +950,8 @@ techH:'Techniques from her repertoire',motto:'‘I teach people to love their wo
 k6:'Booking',zhH:'Zurich. <em>One message is enough.</em>',bookH:'Appointments by direct message',bookTx:'Viktoria works in Zurich. Appointments, design questions and training enquiries all go through Instagram — just send her a direct message, ideally with a photo of the set you have in mind.',ctaWrite:'Message Viktoria',othersH:'More from Viktoria',braids:'Braids',
 fLine:'Viktoria Bondaleeva · Nail Artist · Zurich',credit:'Website draft by Julia &amp; Robin Mirku',
 altHero:'Silver chrome stilettos in front of a face — work by Vi Bond Style',altHero2:'Red and black stilettos with silver jewellery',altClassic:'Classic baby boomer nails in almond shape',altCreative:'Black stilettos with chrome elements',altVik:'Viktoria Bondaleeva in Zurich',altTrain:'Sculpted clear stilettos with 3D flowers'},
-ru:{chNude:'Нюд',chBb:'Беби-бумер',chFr:'Френч',chChrome:'Хром',chSt:'Стилеты',fArt:'Арт',mapCity:'Цюрих',city:'Цюрих',name:'Виктория Бондалеева',citeName:'— Виктория Бондалеева',mapLake:'Цюрихское озеро',mapLimmat:'Лиммат',mapSihl:'Зиль',ariaNav:'Навигация',ariaFilter:'Фильтр',ariaGallery:'Галерея',st2h:'1‑е',chPedi:'Педикюр',faceArt:'Фейс-арт',nav1:'Работы',nav2:'Собрать сет',nav3:'О Виктории',nav4:'Обучение',nav5:'Запись',
-eyebrow:'Мастер маникюра · Цюрих',vwL:'Выберите вариант',vwD:'Тёмная',vwG:'Серая',st1:'лет в ногтевом сервисе',st2:'место · Molfar Beauty Forum 2019',st3h:'Курсы',st3:'для мастеров: база и повышение квалификации',
+ru:{chNude:'Нюд',chBb:'Беби-бумер',chFr:'Френч',chChrome:'Хром',chSt:'Стилеты',fArt:'Арт',mapCity:'Цюрих',city:'Цюрих',altCmp:'Одна и та же рука: слева классический нюд, справа креативный хром (визуал ИИ)',cmpAria:'Классика – Креатив',ki:'Визуал ИИ',lookH:'Образ целиком: <em>ногти, волосы, фейс-арт</em>',lookTx:'Для съёмок и особых случаев Виктория делает ещё и косы, и фейс-арт. Напишите ей в директ и спросите про образ целиком.',gift:'Ищете подарок? Спросите у Виктории про подарочный сертификат.',lookBtn:'Спросить про образ целиком',name:'Виктория Бондалеева',citeName:'— Виктория Бондалеева',mapLake:'Цюрихское озеро',mapLimmat:'Лиммат',mapSihl:'Зиль',ariaNav:'Навигация',ariaFilter:'Фильтр',ariaGallery:'Галерея',st2h:'1‑е',chPedi:'Педикюр',faceArt:'Фейс-арт',nav1:'Работы',nav2:'Собрать сет',nav3:'О Виктории',nav4:'Обучение',nav5:'Запись',
+eyebrow:'Мастер маникюра · Цюрих',vwL:'Выберите вариант',vwD:'Тёмная',vwG:'Серая',vwI:'Идеи',vwOn:'Вкл',vwOff:'Выкл',st1:'лет в ногтевом сервисе',st2:'место · Molfar Beauty Forum 2019',st3h:'Курсы',st3:'для мастеров: база и повышение квалификации',
 heroSub:'Маникюр, дизайн ногтей и обучение в Цюрихе — от классического нюда до кутюрных стилетов.',ctaBook:'Записаться через Instagram',ctaSet:'Собрать свой сет',
 k1:'Что вам ближе?',pathsH:'Классика — или что-нибудь <em>поинтереснее?</em>',both:'«Я люблю и то, и другое.»',
 classic:'Классика',classicTx:'Нюд, беби-бумер, френч и чистая форма — маникюр, который держится в любой ситуации и всегда выглядит безупречно.',chipExpress:'Экспресс-наращивание',
@@ -921,6 +1021,7 @@ function setLang(l){
   $('#techChips').innerHTML=UI[l].tech.map(t=>'<span class="chip">'+t+'</span>').join('');
   try{localStorage.setItem('vbs-lang',l)}catch(e){}
   renderGallery();buildCtrl();render(false);
+  if(typeof strand==='function')setTimeout(strand,50);
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 
@@ -3366,9 +3467,9 @@ function choose(ax,v){
 const lbl=(a,v)=>a==='tn'?UI[lang].tones[+v.slice(1)-1]:(L[lang][a]&&L[lang][a][v])||v;
 function buildCtrl(){
   ['len','form','fin','fx','dz'].forEach(a=>{$('#seg-'+a).innerHTML=OPTS[a].map(v=>'<button data-a="'+a+'" data-v="'+v+'">'+lbl(a,v)+'</button>').join('')});
-  $('#seg-col').innerHTML=OPTS.col.map(v=>'<button data-a="col" data-v="'+v+'" style="--c:'+SWC[v]+'" aria-label="'+lbl('col',v)+'" title="'+lbl('col',v)+'"></button>').join('');
-  $('#seg-fb').innerHTML=OPTS.fb.map(v=>'<button data-a="fb" data-v="'+v+'" style="--c:'+FBC[v]+'" aria-label="'+lbl('fb',v)+'" title="'+lbl('fb',v)+'"></button>').join('');
-  $('#seg-ft').innerHTML=OPTS.ft.map(v=>'<button data-a="ft" data-v="'+v+'" style="--c:'+SWC[v]+'" aria-label="'+lbl('ft',v)+'" title="'+lbl('ft',v)+'"></button>').join('');
+  $('#seg-col').innerHTML=OPTS.col.map(v=>'<button data-a="col" data-v="'+v+'" style="--c:'+SWC[v]+'" aria-label="'+lbl('col',v)+'" title="'+lbl('col',v)+'">'+'<svg class="bt" viewBox="0 0 34 52" aria-hidden="true"><g class="cap"><rect x="11" y="1" width="12" height="14" rx="2.5"/><rect x="13" y="3" width="2.2" height="10" rx="1" class="hl"/></g><rect x="13" y="14" width="8" height="4" class="neck"/><rect x="3" y="17" width="28" height="33" rx="8" class="glass"/><rect x="6" y="20" width="22" height="27" rx="6" fill="var(--c)"/><rect x="8.5" y="23" width="3.2" height="18" rx="1.6" class="hl"/></svg>'+'</button>').join('');
+  $('#seg-fb').innerHTML=OPTS.fb.map(v=>'<button data-a="fb" data-v="'+v+'" style="--c:'+FBC[v]+'" aria-label="'+lbl('fb',v)+'" title="'+lbl('fb',v)+'">'+'<svg class="bt" viewBox="0 0 34 52" aria-hidden="true"><g class="cap"><rect x="11" y="1" width="12" height="14" rx="2.5"/><rect x="13" y="3" width="2.2" height="10" rx="1" class="hl"/></g><rect x="13" y="14" width="8" height="4" class="neck"/><rect x="3" y="17" width="28" height="33" rx="8" class="glass"/><rect x="6" y="20" width="22" height="27" rx="6" fill="var(--c)"/><rect x="8.5" y="23" width="3.2" height="18" rx="1.6" class="hl"/></svg>'+'</button>').join('');
+  $('#seg-ft').innerHTML=OPTS.ft.map(v=>'<button data-a="ft" data-v="'+v+'" style="--c:'+SWC[v]+'" aria-label="'+lbl('ft',v)+'" title="'+lbl('ft',v)+'">'+'<svg class="bt" viewBox="0 0 34 52" aria-hidden="true"><g class="cap"><rect x="11" y="1" width="12" height="14" rx="2.5"/><rect x="13" y="3" width="2.2" height="10" rx="1" class="hl"/></g><rect x="13" y="14" width="8" height="4" class="neck"/><rect x="3" y="17" width="28" height="33" rx="8" class="glass"/><rect x="6" y="20" width="22" height="27" rx="6" fill="var(--c)"/><rect x="8.5" y="23" width="3.2" height="18" rx="1.6" class="hl"/></svg>'+'</button>').join('');
   $('#seg-tn').innerHTML=OPTS.tn.map(v=>'<button data-a="tn" data-v="'+v+'" style="--c:'+TNC[v]+'" aria-label="'+lbl('tn',v)+'" title="'+lbl('tn',v)+'"></button>').join('');
   $$('#ctrl button[data-a]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.a,b.dataset.v)));
 }
@@ -3414,6 +3515,18 @@ new IntersectionObserver(es=>es.forEach(e=>{frVis=e.isIntersecting;upMini()}),{t
 new IntersectionObserver(es=>es.forEach(e=>{ctVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#ctrl'));
 const _sp=showPhoto;showPhoto=function(){_sp();if(mini.classList.contains('show'))$('#miniImg').src=curSrc};
 
+/* ===== Ideen ===== */
+const cmp=$('#cmp');if(cmp){const r=cmp.querySelector('input');const up=()=>cmp.style.setProperty('--x',r.value+'%');r.addEventListener('input',up);up()}
+const hw=$('.hero .wrap'),sp=$('#strandP'),sv=$('.strand');
+function strand(){if(!sp||innerWidth<=1100||!document.documentElement.classList.contains('ideas'))return;const w=$('.h-title').getBoundingClientRect(),l=$('h1 .l2').getBoundingClientRect(),n=$('.nail').getBoundingClientRect();
+  const x0=l.left-w.left+l.width*.5,y0=l.bottom-w.top-l.height*.2,x1=n.left-w.left-2,y1=n.top-w.top+n.height*.72;
+  sp.setAttribute('d','M'+x0.toFixed(1)+' '+y0.toFixed(1)+' C'+(x0-30).toFixed(1)+' '+(y0+70).toFixed(1)+' '+(x1-160).toFixed(1)+' '+(y1+40).toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1));
+  const L=sp.getTotalLength();sp.style.strokeDasharray=L;sp.style.setProperty('--L',L)}
+addEventListener('resize',strand,{passive:true});if(document.fonts)document.fonts.ready.then(strand);setTimeout(strand,600);
+const nail=$('.nail');
+if(nail&&!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const np=()=>nail.style.setProperty('--p',Math.min(1.15,scrollY/(innerHeight*.7)*1.15).toFixed(3));addEventListener('scroll',np,{passive:true});np()}
+
 /* start */
 let start='de';try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('vbs-lang');start=(q&&T[q]||q==='de')?q:(s&&(T[s]||s==='de')?s:'de')}catch(e){}
 setLang(start);
@@ -3425,12 +3538,17 @@ setLang(start);
   function set(t,push){
     var g=t==='grey';st.media=g?'all':'not all';
     if(meta)meta.content=g?'#d7d7da':'#19161b';
-    document.querySelectorAll('.vw-a').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.theme===t))});
+    document.querySelectorAll('.vw-a[data-theme]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.theme===t))});
     if(push){try{var u=new URL(location.href);if(g)u.searchParams.set('v','grau');else u.searchParams.delete('v');history.replaceState(null,'',u)}catch(e){}}
   }
   var q=null;try{q=new URLSearchParams(location.search).get('v')}catch(e){}
   set(q==='grau'||q==='grey'||q==='hell'?'grey':'dark',false);
-  document.querySelectorAll('.vw-a').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.theme,true)})});
+  document.querySelectorAll('.vw-a[data-theme]').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.theme,true)})});
+  function idea(on,push){document.documentElement.classList.toggle('ideas',on);document.querySelectorAll('.vw-i').forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.ideas==='1')===on))});
+    if(push){try{var u=new URL(location.href);if(on)u.searchParams.delete('ideen');else u.searchParams.set('ideen','aus');history.replaceState(null,'',u)}catch(e){}}
+    dispatchEvent(new Event('resize'))}
+  idea(document.documentElement.classList.contains('ideas'),false);
+  document.querySelectorAll('.vw-i').forEach(function(b){b.addEventListener('click',function(){idea(b.dataset.ideas==='1',true)})});
   var ly=scrollY,h=document.documentElement;
   addEventListener('scroll',function(){var y=scrollY,m=innerWidth<=860&&!document.body.classList.contains('menu-open');
     if(!m||y<120||y<ly-4)h.classList.remove('vw-off');else if(y>ly+4)h.classList.add('vw-off');
