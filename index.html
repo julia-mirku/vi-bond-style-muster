@@ -497,12 +497,12 @@ html.ideas .no-idea{display:none!important}
 /* 1) Nagel */
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
 .h-title{position:relative}
-.nail{position:absolute;left:calc(100% + 14px);bottom:0;width:clamp(110px,9vw,160px);z-index:2;aspect-ratio:600/894;overflow:hidden;border-radius:999px 999px 18px 18px;box-shadow:0 24px 50px -24px rgba(0,0,0,.7),0 0 0 1px rgba(225,227,233,.35);--p:0}
+.nail{position:absolute;left:calc(100% + 14px);bottom:0;width:clamp(110px,9vw,160px);z-index:2;aspect-ratio:600/894;overflow:hidden;border-radius:999px 999px 18px 18px;box-shadow:0 24px 50px -24px rgba(0,0,0,.7),0 0 0 1px rgba(225,227,233,.35);--p:.22}
 .nail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .nail .n2{-webkit-mask-image:linear-gradient(to top,#000 calc(var(--p)*100% - 14%),transparent calc(var(--p)*100%));mask-image:linear-gradient(to top,#000 calc(var(--p)*100% - 14%),transparent calc(var(--p)*100%))}
 @supports (animation-timeline: scroll()){
-  .nail{animation:vbPaint linear both;animation-timeline:scroll(root);animation-range:0 70vh}
-  @keyframes vbPaint{from{--p:0}to{--p:1.15}}
+  .nail{animation:vbPaint linear both;animation-timeline:scroll(root);animation-range:0 34vh}
+  @keyframes vbPaint{from{--p:.22}to{--p:1.08}}
 }
 @media (prefers-reduced-motion:reduce){.nail{animation:none!important;--p:.55!important}}
 @media (max-width:1100px) and (min-width:861px){.nail{left:auto;right:0;width:96px}}
@@ -3525,7 +3525,7 @@ function strand(){if(!sp||innerWidth<=1100||!document.documentElement.classList.
 addEventListener('resize',strand,{passive:true});if(document.fonts)document.fonts.ready.then(strand);setTimeout(strand,600);
 const nail=$('.nail');
 if(nail&&!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const np=()=>nail.style.setProperty('--p',Math.min(1.15,scrollY/(innerHeight*.7)*1.15).toFixed(3));addEventListener('scroll',np,{passive:true});np()}
+  const np=()=>nail.style.setProperty('--p',(.22+Math.min(1,scrollY/(innerHeight*.34))*.86).toFixed(3));addEventListener('scroll',np,{passive:true});np()}
 
 /* start */
 let start='de';try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('vbs-lang');start=(q&&T[q]||q==='de')?q:(s&&(T[s]||s==='de')?s:'de')}catch(e){}
