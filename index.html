@@ -422,10 +422,80 @@ h1 .l2,h2 em,.f-big em{font-weight:400}
 .path figure figcaption{font-size:clamp(30px,2.8vw,44px)}
 @media (max-width:1000px) and (min-width:701px){.path{flex-direction:column}.path figure{flex:none;min-height:0;aspect-ratio:4/5}}
 @media (max-width:700px){.path{flex-direction:column}.path figure{flex:none;min-height:0;height:auto;aspect-ratio:4/5;max-height:72svh}}
+
+/* === 05.12: Rot – nur wo gut lesbar (gefüllte Knöpfe, Linien) === */
+.btn-red,.ig{background:linear-gradient(100deg,#a30d27 0%,#d3132f 48%,#ad0e29 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 26px -12px rgba(200,16,46,.6)}
+.btn-red:hover,.ig:hover{background:linear-gradient(100deg,#b80f2c 0%,#e2253f 48%,#c0112f 100%)}
+.h-eyebrow::before{background:var(--red2);opacity:1}
+.h-stats li{border-top:1px solid rgba(222,39,65,.6)}
+.kicker b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;letter-spacing:.04em}
+.filters button[aria-pressed="true"]{box-shadow:inset 0 -2px 0 var(--red2)}
+
+/* === Umschalter Dunkel / Grau === */
+:root{--vb:36px;--hh:100px}
+.top{top:var(--vb);height:calc(var(--hh) - var(--vb))}
+.vw-bar{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--vb);display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(10,9,12,.92);color:#f1f1f3;border-bottom:1px solid rgba(255,255,255,.08);font:500 11.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.vw-b{display:inline-flex;border:1px solid rgba(241,241,243,.4);border-radius:999px;overflow:hidden}
+.vw-a{min-height:24px;padding:0 14px;font:600 11.5px/24px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#f1f1f3;background:transparent}
+.vw-a[aria-pressed="true"]{background:#f1f1f3;color:#111014}
+.vw-a:focus-visible{outline:2px solid var(--red2);outline-offset:-2px}
+@media (max-width:560px){.vw-l{display:none}}
+</style>
+<style id="thGrey" media="not all">
+/* === graues Thema === */
+:root{--bg:#dcdcdf;--tx:#1c1a1f;--mu:#5f5a63;--si:#6d7079;--line:rgba(28,26,31,.13);--s1:rgba(255,255,255,.58);--s2:rgba(255,255,255,.7);--s3:#fff;
+ --metal:linear-gradient(135deg,rgba(120,122,132,.75),rgba(255,255,255,.9) 28%,rgba(140,142,152,.6) 52%,rgba(255,255,255,.9) 76%,rgba(110,112,122,.7))}
+html{background:#d7d7da}
+body::before{background:#d7d7da url(img/silk_grey.webp) center/cover no-repeat}
+.path,.c-stage,.c-ctrl,.sum,.fact,.car,.cout-t,.course,.map,.book{box-shadow:0 26px 50px -30px rgba(40,40,60,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+.chrome{background:linear-gradient(100deg,#2b2c31 0%,#8d9099 18%,#3a3c42 34%,#b4b7be 50%,#2e3035 68%,#7e828b 84%,#3c3e44 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{background:rgba(222,222,225,.72)}
+.top.scrolled{background:rgba(222,222,225,.92)}
+.nav a{color:#3a363d}.nav a:hover{color:#000}
+@media (max-width:1180px){.nav{background:#dcdcdf}}
+.lang button[aria-pressed="true"]{background:var(--tx);color:#fff}
+.btn-ghost{border-color:rgba(28,26,31,.3);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--tx);background:rgba(255,255,255,.5)}
+.h-sub,.fact p,.cout-t p,.course p,.book p{color:#3d3940}
+.lead,.chip,.filters button{color:#3a363d}
+.her{color:#2a272d}
+.h-pic2{border-color:#dcdcdf}
+.h-pic1::after{border-color:rgba(60,62,72,.35)}
+.tile{background:rgba(255,255,255,.5)}
+.filters button[aria-pressed="true"]{background:var(--tx);color:#fff;border-color:var(--tx)}
+.frame{background:#dcdbe0}
+.note{background:rgba(255,255,255,.92);color:var(--tx)}
+.seg button{background:rgba(255,255,255,.7)}
+.seg button[aria-pressed="true"]{background:var(--tx);color:#fff;border-color:var(--tx)}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--tx)}
+.other{background:rgba(255,255,255,.7)}.other:hover{background:#fff}
+.mini{border-color:var(--tx)}
+.both span,.motto span{color:var(--red)}
+.f-row a{color:var(--tx)}.f-row a:hover{color:#000}
+.both span,.motto span{background:linear-gradient(100deg,#2b2c31 0%,#8d9099 20%,#3a3c42 40%,#a7aab2 58%,#2e3035 78%,#6f737c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-stats span{color:#45424a}
+.lead,.chip,.filters button{color:#2f2c33}
+.h-sub,.fact p,.cout-t p,.course p,.book p{color:#2f2c33}
+
+.map svg path[fill="#2a252e"]{fill:#e2e1e5;stroke:rgba(60,62,72,.45)}
+.map svg path[fill="#323843"]{fill:#c3cad3;stroke:rgba(60,62,72,.25)}
+.map svg path[stroke="#5d6773"]{stroke:#8e99a6}
+.map svg pattern circle{fill:rgba(40,40,50,.10)}
+.map svg text[data-t="mapCity"]{fill:#1c1a1f}
+.map svg text[fill="#9aa3ae"]{fill:#5f6873}
+.map svg text[fill="#8a929c"]{fill:#6a717b}
+.vw-bar{background:rgba(236,236,239,.94);color:#1c1a1f;border-bottom-color:rgba(28,26,31,.12)}
+.vw-b{border-color:rgba(28,26,31,.35)}
+.vw-a{color:#1c1a1f}
+.vw-a[aria-pressed="true"]{background:#1c1a1f;color:#fff}
 </style>
 </head>
 <body>
 
+<div class="vw-bar" role="group" aria-label="Variante">
+  <span class="vw-l" data-t="vwL">Variante wählen</span>
+  <span class="vw-b"><button type="button" class="vw-a" data-theme="dark" aria-pressed="true" data-t="vwD">Dunkel</button><button type="button" class="vw-a" data-theme="grey" aria-pressed="false" data-t="vwG">Grau</button></span>
+</div>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#hero" aria-label="Vi Bond Style"><span>Vi Bond Style</span><small>Zürich</small></a>
@@ -681,7 +751,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ================= i18n ================= */
 const T={
 en:{nav1:'Work',nav2:'Design a set',nav3:'About Viktoria',nav4:'Training',nav5:'Book',
-eyebrow:'Nail Artist · Zürich',st1:'years in nail artistry',st2:'place · Molfar Beauty Forum 2019',st3h:'Courses',st3:'for nail pros: basics &amp; advanced',
+eyebrow:'Nail Artist · Zürich',vwL:'Choose a version',vwD:'Dark',vwG:'Grey',st1:'years in nail artistry',st2:'place · Molfar Beauty Forum 2019',st3h:'Courses',st3:'for nail pros: basics &amp; advanced',
 heroSub:'Manicure, nail design and training in Zürich — from classic nude to couture stiletto.',ctaBook:'Book via Instagram',ctaSet:'Design your own set',
 k1:'Your question first',pathsH:'Classic — or something <em>more interesting?</em>',both:'“I love both.”',
 classic:'Classic',classicTx:'Nude, babyboomer, French and clean shapes — a manicure that keeps up with every day and still looks perfect.',chipExpress:'Express extensions',
@@ -703,7 +773,7 @@ k6:'Booking',zhH:'Zürich. <em>One message is enough.</em>',bookH:'Appointments 
 fLine:'Viktoria Bondaleeva · Nail Artist · Zürich',credit:'Website draft by Julia &amp; Robin Mirku',
 altHero:'Silver chrome stilettos in front of a face — work by Vi Bond Style',altHero2:'Red and black stilettos with silver jewellery',altClassic:'Classic babyboomer nails in almond shape',altCreative:'Black stilettos with chrome elements',altVik:'Viktoria Bondaleeva in Zürich',altTrain:'Sculpted clear stilettos with 3D flowers'},
 ru:{chNude:'Нюд',chBb:'Беби-бумер',chFr:'Френч',chChrome:'Хром',chSt:'Стилеты',fArt:'Арт',mapCity:'Цюрих',nav1:'Работы',nav2:'Собрать сет',nav3:'О Виктории',nav4:'Обучение',nav5:'Запись',
-eyebrow:'Мастер маникюра · Цюрих',st1:'лет в ногтевом сервисе',st2:'место · Molfar Beauty Forum 2019',st3h:'Курсы',st3:'для мастеров: база и повышение квалификации',
+eyebrow:'Мастер маникюра · Цюрих',vwL:'Выберите вариант',vwD:'Тёмная',vwG:'Серая',st1:'лет в ногтевом сервисе',st2:'место · Molfar Beauty Forum 2019',st3h:'Курсы',st3:'для мастеров: база и повышение квалификации',
 heroSub:'Маникюр, дизайн ногтей и обучение в Цюрихе — от классического нюда до кутюрных стилетов.',ctaBook:'Записаться в Instagram',ctaSet:'Собрать свой сет',
 k1:'Сначала ваш вопрос',pathsH:'Классика — или что-нибудь <em>поинтереснее?</em>',both:'«Я люблю и то, и другое.»',
 classic:'Классика',classicTx:'Нюд, беби-бумер, френч и чистая форма — маникюр, который выдерживает любой день и при этом безупречен.',chipExpress:'Экспресс-наращивание',
@@ -3260,6 +3330,20 @@ const _sp=showPhoto;showPhoto=function(){_sp();if(mini.classList.contains('show'
 /* start */
 let start='de';try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('vbs-lang');start=(q&&T[q]||q==='de')?q:(s&&(T[s]||s==='de')?s:'de')}catch(e){}
 setLang(start);
+})();
+</script>
+<script>
+(function(){
+  var st=document.getElementById('thGrey'),meta=document.querySelector('meta[name="theme-color"]');
+  function set(t,push){
+    var g=t==='grey';st.media=g?'all':'not all';
+    if(meta)meta.content=g?'#d7d7da':'#19161b';
+    document.querySelectorAll('.vw-a').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.theme===t))});
+    if(push){try{var u=new URL(location.href);if(g)u.searchParams.set('v','grau');else u.searchParams.delete('v');history.replaceState(null,'',u)}catch(e){}}
+  }
+  var q=null;try{q=new URLSearchParams(location.search).get('v')}catch(e){}
+  set(q==='grau'||q==='grey'||q==='hell'?'grey':'dark',false);
+  document.querySelectorAll('.vw-a').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.theme,true)})});
 })();
 </script>
 </body>
