@@ -609,6 +609,29 @@ a.map{text-decoration:none;color:inherit;cursor:pointer}
 .map:is(:hover,:focus-visible) .map-go{background:#C9CBD1;color:#111014;border-color:#C9CBD1}
 @media (prefers-reduced-motion:reduce){:is(.path,.fact,.course,.book,.look,.other,.chip,.btn,.ig):is(:hover,:active,:focus-within){translate:none}.map:hover svg{transform:none}}
 
+/* === 05.12 Julia: Nagel berührt das Portrait === */
+.h-pics .nail{position:absolute;left:0;top:7%;right:auto;bottom:auto;width:clamp(96px,8.6vw,150px);z-index:3;box-shadow:0 0 0 7px var(--bg),0 0 0 8px rgba(225,227,233,.35),0 24px 50px -24px rgba(0,0,0,.7)}
+@media (max-width:1100px){.h-pics .nail{width:96px}}
+@media (max-width:860px){.h-pics .nail{width:84px}}
+@media (max-width:380px){.h-pics .nail{width:72px}}
+/* Kennzahlen im Hero: eigene Karte, verschwimmen nicht mit dem Hintergrund */
+.h-stats li{background:var(--card,rgba(28,25,31,.88));border:1px solid rgba(240,234,231,.1);border-top:2px solid rgba(201,203,209,.45);padding:12px 14px 14px;border-radius:2px}
+.h-stats li:is(:hover,:active){border-top-color:#C9CBD1;translate:0 -3px}
+/* Galerie: erstes Bild – Nagel ganz sichtbar */
+#grid .tile img[src$="vb_002.webp"]{object-position:50% 0}
+/* Konfigurator: ganze Hand, schmaler Block, kleinerer Text, ohne Hautton */
+.cfg{max-width:980px;margin-left:auto;margin-right:auto}
+.c-stage{display:flex;align-items:center;justify-content:center}
+.frame,.c-stage .frame{flex:none;width:100%;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1039/1298}
+.frame img{object-position:50% 0}
+.mini{aspect-ratio:1039/1298}.mini img{object-position:50% 0}
+#grp-tn{display:none!important}
+.c-foot{font-size:11.5px;line-height:1.5}
+@media (max-width:860px){.frame,.c-stage .frame{width:min(100%,calc(62svh*1039/1298));margin:0 auto}}
+/* Klassik/Kreativ: ganzes Bild, kein Beschnitt oben/unten */
+.cmp,html .cmp{aspect-ratio:1536/1030!important;max-height:none!important;width:min(100%,calc((var(--vh) - 40px)*1536/1030));margin-left:auto;margin-right:auto}
+.cmp img{object-position:50% 50%!important}
+
 /* === Umschalter Dunkel / Grau === */
 :root{--vb:36px;--hh:100px}
 .top{top:var(--vb);height:calc(var(--hh) - var(--vb))}
@@ -709,6 +732,11 @@ html.ideas .sw.bottles button[aria-pressed="true"]::before{background:#1c1a1f}
 .map-go{background:rgba(255,255,255,.85);color:#3c3a40;border-color:rgba(28,26,31,.2)}
 .map:is(:hover,:focus-visible) .map-go{background:#1c1a1f;color:#fff;border-color:#1c1a1f}
 
+/* 05.12 Julia 3: grau */
+.h-stats li{background:#fff;border-color:rgba(28,26,31,.08);border-top-color:rgba(140,143,151,.6);box-shadow:0 12px 28px -18px rgba(28,26,31,.25)}
+.h-stats li:is(:hover,:active){border-top-color:#5f5a63}
+.h-pics .nail{box-shadow:0 0 0 7px #dcdcdf,0 0 0 8px rgba(28,26,31,.3),0 24px 50px -26px rgba(20,20,30,.5)}
+
 .map svg path[fill="#2a252e"]{fill:#e2e1e5;stroke:rgba(60,62,72,.45)}
 .map svg path[fill="#323843"]{fill:#c3cad3;stroke:rgba(60,62,72,.25)}
 .map svg path[stroke="#5d6773"]{stroke:#8e99a6}
@@ -758,10 +786,11 @@ html.ideas .sw.bottles button[aria-pressed="true"]::before{background:#1c1a1f}
     <div class="h-title">
       <p class="h-eyebrow" data-t="eyebrow">Nail Artist · Zürich</p>
       <h1><span>Vi Bond</span><span class="l2 chrome">Style</span></h1>
-      <div class="nail idea" aria-hidden="true"><img class="n1" src="img/idea_nail_chrome.webp" alt="" width="600" height="894"><img class="n2" src="img/idea_nail_bordeaux.webp" alt="" width="600" height="894"></div>
+      
       <svg class="strand idea" aria-hidden="true"><defs><linearGradient id="strandG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d8088"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".55" stop-color="#9b9ea6"/><stop offset=".8" stop-color="#f1f2f5"/><stop offset="1" stop-color="#8a8d95"/></linearGradient></defs><path id="strandP" d=""/></svg>
     </div>
     <div class="h-pics">
+      <div class="nail idea" aria-hidden="true"><img class="n1" src="img/idea_nail_chrome.webp" alt="" width="600" height="894"><img class="n2" src="img/idea_nail_bordeaux.webp" alt="" width="600" height="894"></div>
       <div class="h-pic1"><img class="h-main" src="img/vb_018.webp" width="788" height="1400" alt="Silberne Chrome-Stilettos vor dem Gesicht – Arbeit von Vi Bond Style" data-ta="alt:altHero" fetchpriority="high"></div>
       <img class="h-pic2" src="img/vb_008.webp" width="900" height="1200" alt="Rote und schwarze Stilettos mit Silberschmuck" data-ta="alt:altHero2">
       <span class="h-tag" data-t="name">Viktoria Bondaleeva</span>
@@ -859,7 +888,7 @@ html.ideas .sw.bottles button[aria-pressed="true"]::before{background:#1c1a1f}
         </div>
         <div class="grp" id="grp-fx"><h4><span data-t="gFx">Effekt</span></h4><div class="seg" id="seg-fx"></div></div>
         <div class="grp" id="grp-dz"><h4><span data-t="gDz">Gold-Linien</span></h4><div class="seg" id="seg-dz"></div></div>
-        <div class="grp"><h4><span data-t="gTn">Hautton auf dem Foto</span><i id="tnName"></i></h4><div class="sw" id="seg-tn"></div></div>
+        <div class="grp" id="grp-tn" hidden><h4><span data-t="gTn">Hautton auf dem Foto</span><i id="tnName"></i></h4><div class="sw" id="seg-tn"></div></div>
         <p class="c-foot" data-t="cfgFoot">Passt eine Auswahl nicht dazu, springt die Ansicht zum ähnlichsten Foto.<br>Ein Punkt an einer Option bedeutet: Andere Einstellungen werden dabei angepasst.<br>Die Fotos sind Beispiele – Viktoria gestaltet Ihr Set individuell.</p>
       </div>
         <div class="sum">
@@ -3595,7 +3624,9 @@ const _sp=showPhoto;showPhoto=function(){_sp();if(mini.classList.contains('show'
 /* ===== Ideen ===== */
 const cmp=$('#cmp');if(cmp){const r=cmp.querySelector('input');const up=()=>cmp.style.setProperty('--x',r.value+'%');r.addEventListener('input',up);up()}
 const hw=$('.hero .wrap'),sp=$('#strandP'),sv=$('.strand');
-function strand(){if(!sp||innerWidth<=1100||!document.documentElement.classList.contains('ideas'))return;const w=$('.h-title').getBoundingClientRect(),l=$('h1 .l2').getBoundingClientRect(),n=$('.nail').getBoundingClientRect();
+function placeNail(){const n=$('.nail'),p1=$('.h-pic1'),ps=$('.h-pics');if(!n||!p1||!ps)return;const a=p1.getBoundingClientRect(),b=ps.getBoundingClientRect(),w=n.offsetWidth;n.style.left=Math.max(0,a.left-b.left-w+Math.round(w*.42)).toFixed(0)+'px';n.style.top=Math.round(a.top-b.top+a.height*.07)+'px'}
+addEventListener('resize',placeNail,{passive:true});placeNail();setTimeout(placeNail,300);if(document.fonts)document.fonts.ready.then(placeNail);
+function strand(){placeNail();if(!sp||innerWidth<=1100||!document.documentElement.classList.contains('ideas'))return;const w=$('.h-title').getBoundingClientRect(),l=$('h1 .l2').getBoundingClientRect(),n=$('.nail').getBoundingClientRect();
   const x0=l.left-w.left+l.width*.5,y0=l.bottom-w.top-l.height*.2,x1=n.left-w.left-2,y1=n.top-w.top+n.height*.72;
   sp.setAttribute('d','M'+x0.toFixed(1)+' '+y0.toFixed(1)+' C'+(x0-30).toFixed(1)+' '+(y0+70).toFixed(1)+' '+(x1-160).toFixed(1)+' '+(y1+40).toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1));
   const L=sp.getTotalLength();sp.style.strokeDasharray=L;sp.style.setProperty('--L',L)}
