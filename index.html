@@ -291,6 +291,106 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#0c0b0e url
 .h-pic1::after{border-color:rgba(225,227,233,.5)}
 .chrome{background:linear-gradient(100deg,#7d8088 0%,#ffffff 18%,#9b9ea6 34%,#f1f2f5 50%,#6f727a 68%,#e9eaee 84%,#a9acb3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .2em 0;margin-bottom:-.2em}
 h1 .l2{display:inline-block;margin-bottom:0;padding-bottom:.24em}
+
+/* === 05.12: kompakt – jeder Block passt auf den Bildschirm === */
+:root{--max:1200px;--vh:calc(100svh - var(--hh))}
+section{padding-top:clamp(48px,min(6vw,9vh),88px)}
+.kicker{font-size:15px;margin-bottom:12px}
+h2{font-size:clamp(30px,min(3.9vw,7.2vh),54px);max-width:20ch}
+.lead{font-size:clamp(15px,1.25vw,17px);margin-top:14px}
+.btn{min-height:44px;padding:0 22px;font-size:14px}
+/* hero */
+.hero{padding-top:calc(var(--hh) + clamp(14px,3vh,36px))}
+.hero .wrap{grid-template-columns:1.15fr .85fr}
+.h-title{padding-top:clamp(6px,3vh,36px)}
+h1{font-size:clamp(54px,min(8.2vw,15vh),132px);margin-top:14px}
+.h-sub{margin-top:16px;font-size:15px}
+.h-btns{margin-top:22px}
+.h-main{max-height:calc(var(--vh) - 90px);max-width:100%}
+.h-pic1{width:auto;max-width:86%;aspect-ratio:788/1400;height:calc(var(--vh) - 90px);max-height:calc(var(--vh) - 90px)}
+.h-pic1 .h-main{width:100%;height:100%;max-height:none;aspect-ratio:auto}
+.h-pics{padding-bottom:40px;display:flex;justify-content:flex-end}
+.h-pic2{width:34%;max-width:200px;left:auto;right:calc(min(86%,(var(--vh) - 90px)*.563) - 60px)}
+/* paths */
+.paths{margin-top:clamp(24px,4vh,44px)}
+.path figure{aspect-ratio:auto;height:clamp(200px,34vh,300px)}
+.path figure figcaption{font-size:clamp(30px,3.2vw,46px)}
+.path .pb{padding:clamp(18px,2vw,26px);gap:12px}
+.path blockquote{font-size:16px}
+.both{font-size:clamp(22px,2.2vw,30px);margin-top:10px}
+/* gallery: 8 in a row, two rows */
+.filters{margin-top:20px}
+.filters button{font-size:13px;padding:7px 13px}
+.grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:16px}
+.more{margin-top:20px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:800px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}}
+@media (max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}}
+/* configurator */
+.cfg{margin-top:clamp(22px,4vh,40px);grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.c-stage,.c-ctrl{padding:clamp(14px,1.6vw,22px)}
+.frame{min-height:0;height:100%;max-height:calc(var(--vh) - 60px)}
+.c-ctrl{gap:13px}
+.grp h4{margin-bottom:7px;font-size:12px}
+.seg{gap:6px}
+.seg button{font-size:13px;padding:6px 11px}
+.sw{gap:8px}
+.sw button{width:30px;height:30px}
+.sum{padding:clamp(16px,1.8vw,24px)}
+.sum h3{font-size:20px}
+/* about */
+.about{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(22px,3.5vw,56px)}
+.about figure{min-height:0;overflow:hidden}
+.about figure img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.about-t{min-height:min(420px,calc(var(--vh) - 120px))}
+.her{font-size:clamp(16px,1.35vw,19px);margin-top:16px;max-width:60ch}
+.facts{margin-top:clamp(24px,4vh,40px)}
+.fact{padding:18px 18px;gap:6px}
+.fact strong{font-size:clamp(30px,3vw,44px)}
+.fact strong.sm{font-size:clamp(22px,2vw,30px)}
+.fact p{font-size:13px}
+.cout{margin-top:clamp(32px,5vh,56px);grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.car{height:min(520px,calc(var(--vh) - 60px))}
+.car-track img{aspect-ratio:auto;height:100%}
+.cout-t{padding:clamp(20px,2.6vw,36px);gap:12px}
+.cout-t h3{font-size:clamp(26px,2.6vw,38px)}
+/* training */
+.train{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(22px,3.5vw,56px)}
+.train-pic{position:relative;overflow:hidden}
+.train-pic img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.courses{margin-top:20px}
+.course{padding:18px 18px;gap:6px}
+.course h3{font-size:22px}
+.course p{font-size:14px}
+.motto{font-size:clamp(20px,1.9vw,26px);margin-top:20px}
+.tech{margin-top:18px}
+.past{margin-top:12px;font-size:13px}
+/* zurich */
+.zh{margin-top:clamp(22px,4vh,40px)}
+.map{max-height:calc(var(--vh) - 140px)}
+.map svg{height:100%;min-height:0}
+.book{padding:clamp(20px,2.6vw,36px);gap:12px}
+.book h3{font-size:clamp(26px,2.6vw,38px)}
+.other{padding:11px 14px}
+/* footer */
+footer{padding:clamp(56px,8vh,100px) 0 32px}
+.f-big{font-size:clamp(44px,min(7.5vw,13vh),118px)}
+.f-row{margin-top:24px}
+/* mobile */
+@media (max-width:860px){
+  .h-pics{display:block}
+  .h-pic1{height:auto;max-height:none;max-width:none;aspect-ratio:auto;width:84%;margin-left:auto}
+  .h-pic1 .h-main{height:auto;aspect-ratio:4/5;max-height:58svh}
+  .h-pic2{left:0;right:auto;width:38%}
+  .frame{height:auto;max-height:56svh;aspect-ratio:4/5}
+  .train-pic img,.about figure img{position:static;height:auto;aspect-ratio:4/3;max-height:52svh}
+  .about-t{min-height:0}
+  .car{height:auto}
+  .car-track img{aspect-ratio:4/5;max-height:60svh}
+  .map{max-height:none}
+}
+@media (max-width:700px){.path figure{height:auto;aspect-ratio:4/3}}
+@media (max-width:860px){.hero .wrap,.cfg,.about,.train,.zh,.cout{grid-template-columns:1fr}.c-stage{padding:0}.about figure{min-height:0}}
 </style>
 </head>
 <body>
@@ -329,7 +429,6 @@ h1 .l2{display:inline-block;margin-bottom:0;padding-bottom:.24em}
       <span class="h-tag">Viktoria Bondaleeva</span>
     </div>
     <div class="h-copy">
-      <blockquote class="h-quote"><span data-t="quote">«Lieber geblendet als übersehen.»</span><cite data-t="quoteBy">– Viktoria, auf Instagram</cite></blockquote>
       <p class="h-sub" data-t="heroSub">Maniküre, Nageldesign und Schulungen in Zürich – vom klassischen Nude bis zur Couture-Stiletto.</p>
       <div class="h-btns">
         <a class="btn btn-red" href="https://ig.me/m/vi_bond_style" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-t="ctaBook">Termin per Instagram</span></a>
@@ -546,7 +645,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ================= i18n ================= */
 const T={
 en:{nav1:'Work',nav2:'Design a set',nav3:'About Viktoria',nav4:'Training',nav5:'Book',
-eyebrow:'Nail Artist · Zürich',quote:'“Better dazzled than overlooked.”',quoteBy:'— Viktoria, on Instagram',
+eyebrow:'Nail Artist · Zürich',
 heroSub:'Manicure, nail design and training in Zürich — from classic nude to couture stiletto.',ctaBook:'Book via Instagram',ctaSet:'Design your own set',
 k1:'Your question first',pathsH:'Classic — or something <em>more interesting?</em>',both:'“I love both.”',
 classic:'Classic',classicTx:'Nude, babyboomer, French and clean shapes — a manicure that keeps up with every day and still looks perfect.',chipExpress:'Express extensions',
@@ -568,7 +667,7 @@ k6:'Booking',zhH:'Zürich. <em>One message is enough.</em>',bookH:'Appointments 
 fLine:'Viktoria Bondaleeva · Nail Artist · Zürich',credit:'Website draft by Julia &amp; Robin Mirku',
 altHero:'Silver chrome stilettos in front of a face — work by Vi Bond Style',altHero2:'Red and black stilettos with silver jewellery',altClassic:'Classic babyboomer nails in almond shape',altCreative:'Black stilettos with chrome elements',altVik:'Viktoria Bondaleeva in Zürich',altTrain:'Sculpted clear stilettos with 3D flowers'},
 ru:{chNude:'Нюд',chBb:'Беби-бумер',chFr:'Френч',chChrome:'Хром',chSt:'Стилеты',fArt:'Арт',mapCity:'Цюрих',nav1:'Работы',nav2:'Собрать сет',nav3:'О Виктории',nav4:'Обучение',nav5:'Запись',
-eyebrow:'Мастер маникюра · Цюрих',quote:'«Пусть лучше ослепнут, чем не заметят.»',quoteBy:'— Виктория, в Instagram',
+eyebrow:'Мастер маникюра · Цюрих',
 heroSub:'Маникюр, дизайн ногтей и обучение в Цюрихе — от классического нюда до кутюрных стилетов.',ctaBook:'Записаться в Instagram',ctaSet:'Собрать свой сет',
 k1:'Сначала ваш вопрос',pathsH:'Классика — или что-нибудь <em>поинтереснее?</em>',both:'«Я люблю и то, и другое.»',
 classic:'Классика',classicTx:'Нюд, беби-бумер, френч и чистая форма — маникюр, который выдерживает любой день и при этом безупречен.',chipExpress:'Экспресс-наращивание',
