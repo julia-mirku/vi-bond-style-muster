@@ -651,6 +651,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 /* Hintergrund nicht einfarbig: in «Über Viktoria»/«Schulung» schimmert die Seide leicht durch */
 #about::before,#training::before{background:rgba(28,25,31,.84)}
 
+/* Stat-Karten Telefon: grosses Wort passt ganz in die Karte */
+@media (max-width:860px){.h-stats li{padding-left:10px!important;padding-right:10px!important}.h-stats b{font-size:clamp(19px,5.6vw,34px)!important;white-space:nowrap}}
 /* === Premium-Kopf: Szene (Higgsfield) hinter dem Hero, ohne Naht === */
 .hero{position:relative;isolation:isolate}
 .h-scene{position:absolute;left:0;right:0;top:0;bottom:-6vh;z-index:-1;pointer-events:none;
