@@ -6,18 +6,18 @@
 <title>Vi Bond Style – Viktoria Bondaleeva · Nail Artist Zürich</title>
 <meta name="description" content="Vi Bond Style – Viktoria Bondaleeva, Nail Artist in Zürich. Maniküre, Nageldesign und Schulungen: klassisch oder kreativ.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#eceaed">
+<meta name="theme-color" content="#d7d7da">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/vb_018.webp">
 <style>
 :root{
   --bg:#19161b; --s1:#211d24; --s2:#2a252e; --s3:#342e39;
   --tx:#f0eae7; --mu:#aaa1a8; --si:#d2d3d8; --line:rgba(240,234,231,.09);
   --red:#c8102e; --red2:#de2741;
-  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
   --pad:clamp(20px,4vw,48px); --max:1280px; --hh:64px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -392,24 +392,55 @@ footer{padding:clamp(56px,8vh,100px) 0 32px}
 @media (max-width:700px){.path figure{height:auto;aspect-ratio:4/3}}
 @media (max-width:860px){.hero .wrap,.cfg,.about,.train,.zh,.cout{grid-template-columns:1fr}.c-stage{padding:0}.about figure{min-height:0}}
 
+/* === 05.12: Schrift Cormorant + Jost, kühle Farben, Silber-Knöpfe, Hero-Kennzahlen === */
+*{font-size-adjust:.47 !important}
+:root{--tx:#f1f1f3;--mu:#a4a6ae;--si:#d4d5da}
+body{font-weight:400;letter-spacing:.005em}
+h1,h2,.f-big{font-weight:400;letter-spacing:-.01em}
+h1 .l2,h2 em,.f-big em{font-weight:400}
+.lead,.chip,.filters button{color:#d4d5da}
+.nav a{color:#d6d7dc;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px}
+.h-sub,.fact p,.cout-t p,.course p,.book p{color:#cfd0d5}
+.her{color:#e4e5e9}
+.kicker b,.h-eyebrow,.grp h4,.tech h4,.others h4{letter-spacing:.12em;text-transform:uppercase;font-size:11.5px}
+.btn{letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;font-weight:500}
+.btn-red,.ig{background:linear-gradient(100deg,#9fa2aa 0%,#f4f4f6 22%,#b7b9c0 42%,#eeeef1 60%,#9b9ea6 82%,#d9dade 100%);color:#111014;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px -10px rgba(0,0,0,.6)}
+.btn-red:hover,.ig:hover{background:linear-gradient(100deg,#b3b6bd 0%,#ffffff 22%,#c9cbd1 42%,#ffffff 60%,#aeb1b8 82%,#e8e9ec 100%)}
+.both span,.motto span{background:linear-gradient(100deg,#8e9199 0%,#ffffff 20%,#a9acb3 40%,#f1f2f5 58%,#868991 78%,#e6e7eb 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .12em 0}
+.both span::after,.motto span::after{content:"";display:block;width:46px;height:2px;margin-top:10px;background:var(--red2);border-radius:2px}
+.h-copy{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.h-stats{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin:clamp(18px,4vh,44px) 0 clamp(10px,2vh,22px);max-width:560px}
+.h-stats li{display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid rgba(212,213,218,.28)}
+.h-stats b{font:italic 500 clamp(34px,3.2vw,50px)/1 var(--serif)}
+.h-stats span{font-size:13.5px;line-height:1.4;color:#c9cbd0}
+@media (max-width:860px){.h-stats{margin-top:28px;gap:12px}.h-stats li{min-width:0}.h-stats b{font-size:clamp(24px,7vw,34px)}.h-stats span{font-size:12px}}
+
+/* Klassik/Kreativ: Foto hochkant links, Nägel ganz sichtbar */
+.path{flex-direction:row}
+.path figure{flex:0 0 47%;height:auto;aspect-ratio:auto;min-height:clamp(340px,58vh,470px)}
+.path figure img{position:absolute;inset:0;height:100%;object-position:50% 38%}
+.path figure figcaption{font-size:clamp(30px,2.8vw,44px)}
+@media (max-width:1000px) and (min-width:701px){.path{flex-direction:column}.path figure{flex:none;min-height:0;aspect-ratio:4/5}}
+@media (max-width:700px){.path{flex-direction:column}.path figure{flex:none;min-height:0;height:auto;aspect-ratio:4/5;max-height:72svh}}
+
 /* === helles Thema: Perlmutt-Satin + Silber === */
-:root{--bg:#eceaed;--tx:#1c1a1f;--mu:#5f5a63;--si:#6d7079;--line:rgba(28,26,31,.13);--s1:rgba(255,255,255,.58);--s2:rgba(255,255,255,.7);--s3:#fff;
+:root{--bg:#dcdcdf;--tx:#1c1a1f;--mu:#5f5a63;--si:#6d7079;--line:rgba(28,26,31,.13);--s1:rgba(255,255,255,.58);--s2:rgba(255,255,255,.7);--s3:#fff;
  --metal:linear-gradient(135deg,rgba(120,122,132,.75),rgba(255,255,255,.9) 28%,rgba(140,142,152,.6) 52%,rgba(255,255,255,.9) 76%,rgba(110,112,122,.7))}
-html{background:#e6e5e9}
-body::before{background:#e6e5e9 url(img/silk_light.webp) center/cover no-repeat}
+html{background:#d7d7da}
+body::before{background:#d7d7da url(img/silk_grey.webp) center/cover no-repeat}
 .path,.c-stage,.c-ctrl,.sum,.fact,.car,.cout-t,.course,.map,.book{box-shadow:0 26px 50px -30px rgba(40,40,60,.35),inset 0 1px 0 rgba(255,255,255,.8)}
 .chrome{background:linear-gradient(100deg,#2b2c31 0%,#8d9099 18%,#3a3c42 34%,#b4b7be 50%,#2e3035 68%,#7e828b 84%,#3c3e44 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.top{background:rgba(240,239,242,.72)}
-.top.scrolled{background:rgba(240,239,242,.9)}
+.top{background:rgba(222,222,225,.72)}
+.top.scrolled{background:rgba(222,222,225,.92)}
 .nav a{color:#3a363d}.nav a:hover{color:#000}
-@media (max-width:1180px){.nav{background:#eceaed}}
+@media (max-width:1180px){.nav{background:#dcdcdf}}
 .lang button[aria-pressed="true"]{background:var(--tx);color:#fff}
 .btn-ghost{border-color:rgba(28,26,31,.3);color:var(--tx)}
 .btn-ghost:hover{border-color:var(--tx);background:rgba(255,255,255,.5)}
 .h-sub,.fact p,.cout-t p,.course p,.book p{color:#3d3940}
 .lead,.chip,.filters button{color:#3a363d}
 .her{color:#2a272d}
-.h-pic2{border-color:#eceaed}
+.h-pic2{border-color:#dcdcdf}
 .h-pic1::after{border-color:rgba(60,62,72,.35)}
 .h-eyebrow::before{background:var(--tx)}
 .tile{background:rgba(255,255,255,.5)}
@@ -423,6 +454,13 @@ body::before{background:#e6e5e9 url(img/silk_light.webp) center/cover no-repeat}
 .mini{border-color:var(--tx)}
 .both span,.motto span{color:var(--red)}
 .f-row a{color:var(--tx)}.f-row a:hover{color:#000}
+.btn-red,.ig{background:linear-gradient(100deg,#1d1c21 0%,#4a4b52 30%,#1f1e23 60%,#3b3c42 100%);color:#f4f4f6;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 24px -12px rgba(0,0,0,.5)}
+.btn-red:hover,.ig:hover{background:linear-gradient(100deg,#2a292f 0%,#5a5b63 30%,#2b2a30 60%,#4a4b52 100%)}
+.both span,.motto span{background:linear-gradient(100deg,#2b2c31 0%,#8d9099 20%,#3a3c42 40%,#a7aab2 58%,#2e3035 78%,#6f737c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-stats li{border-top-color:rgba(28,26,31,.25)}
+.h-stats span{color:#45424a}
+.lead,.chip,.filters button{color:#2f2c33}
+.h-sub,.fact p,.cout-t p,.course p,.book p{color:#2f2c33}
 </style>
 </head>
 <body>
@@ -461,6 +499,11 @@ body::before{background:#e6e5e9 url(img/silk_light.webp) center/cover no-repeat}
       <span class="h-tag">Viktoria Bondaleeva</span>
     </div>
     <div class="h-copy">
+      <ul class="h-stats">
+        <li><b class="chrome">20+</b><span data-t="st1">Jahre im Nagelhandwerk</span></li>
+        <li><b class="chrome">1.</b><span data-t="st2">Platz · Molfar Beauty Forum 2019</span></li>
+        <li><b class="chrome" data-t="st3h">Kurse</b><span data-t="st3">für Nagelprofis: Basis &amp; Weiterbildung</span></li>
+      </ul>
       <p class="h-sub" data-t="heroSub">Maniküre, Nageldesign und Schulungen in Zürich – vom klassischen Nude bis zur Couture-Stiletto.</p>
       <div class="h-btns">
         <a class="btn btn-red" href="https://ig.me/m/vi_bond_style" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-t="ctaBook">Termin per Instagram</span></a>
@@ -630,11 +673,11 @@ body::before{background:#e6e5e9 url(img/silk_light.webp) center/cover no-repeat}
 <path d="M456.3 618.2 L457.7 628.9 L464.3 628.1 L460.9 629.8 L460.4 637.0 L465.7 646.6 L464.1 658.1 L468.5 667.4 L470.3 669.0 L473.3 668.0 L476.0 669.1 L472.7 670.6 L476.6 685.1 L481.7 683.9 L476.5 689.0 L479.4 694.5 L488.4 697.1 L495.4 715.7 L504.8 725.9 L503.7 730.0 L511.5 739.7 L522.2 776.2 L527.2 779.1 L529.9 797.4 L549.7 831.4 L552.0 859.9 L558.7 868.7 L561.4 895.3 L566.2 907.3 L623.8 989.0 L631.0 1010.2 L639.8 1021.4 L642.3 1034.5 L659.0 1060.1 L659.5 1076.8 L665.1 1083.4 L662.6 1086.0 L666.0 1093.2 L663.7 1092.5 L669.4 1106.3 L696.0 1137.9 L702.7 1160.1 L720.9 1174.1 L740.4 1179.1 L747.7 1188.1 L787.6 1209.1 L818.2 1217.9 L820.5 1224.4 L838.4 1236.2 L867.0 1241.7 L891.3 1254.9 L906.6 1250.1 L911.2 1240.9 L926.1 1239.6 L963.2 1256.4 L966.0 1259.9 L964.1 1268.6 L968.6 1270.9 L969.2 1278.2 L989.5 1287.7 L989.9 1297.0 L995.9 1305.6 L1000.1 1304.4 L998.4 1309.8 L1004.4 1316.9 L1002.3 1325.1 L1008.4 1333.7 L1060.4 1371.0 L1071.3 1386.1 L1073.1 1390.9 L1073.1 1392.3 L1069.3 1387.5 L1073.8 1396.6 L1091.2 1413.4 L1101.2 1419.7 L1109.4 1416.3 L1120.1 1434.8 L1176.1 1466.2 L1188.7 1492.6 L1203.0 1495.5 L1200.7 1509.7 L1224.7 1531.0 L1224.2 1538.8 L1230.9 1553.3 L1245.3 1564.8 L1267.7 1569.9 L1274.8 1567.6 L1276.3 1560.7 L1282.0 1563.6 L1302.9 1556.4 L1307.8 1551.9 L1304.8 1546.4 L1306.6 1542.7 L1309.5 1541.3 L1312.0 1547.2 L1312.7 1537.1 L1320.0 1538.7 L1326.7 1529.5 L1329.0 1518.3 L1337.3 1511.8 L1331.1 1519.0 L1338.6 1512.6 L1340.2 1516.8 L1336.9 1519.3 L1341.5 1520.2 L1341.0 1524.0 L1345.7 1515.2 L1356.5 1510.4 L1360.2 1512.6 L1362.0 1522.3 L1345.8 1524.0 L1334.2 1531.7 L1340.9 1541.8 L1356.0 1537.6 L1364.0 1529.2 L1368.5 1531.2 L1367.3 1523.7 L1376.5 1531.7 L1376.9 1526.5 L1379.8 1530.7 L1388.5 1528.8 L1391.8 1522.4 L1410.8 1524.6 L1413.9 1520.4 L1424.0 1520.5 L1439.9 1529.7 L1459.2 1528.2 L1482.9 1535.7 L1491.6 1534.6 L1490.7 1532.3 L1494.0 1529.1 L1491.1 1532.5 L1495.0 1536.6 L1500.6 1519.8 L1501.8 1527.0 L1520.2 1523.6 L1567.5 1532.3 L1572.4 1523.0 L1574.3 1525.5 L1575.3 1524.8 L1575.9 1522.8 L1572.9 1522.6 L1578.7 1487.2 L1596.1 1473.1 L1609.9 1472.2 L1623.9 1455.8 L1636.6 1455.2 L1641.7 1450.3 L1635.0 1466.3 L1637.4 1478.8 L1628.3 1486.4 L1617.0 1486.1 L1620.4 1490.7 L1617.9 1494.0 L1607.5 1497.6 L1608.1 1492.8 L1604.9 1492.9 L1597.8 1513.7 L1602.2 1536.3 L1592.6 1539.6 L1590.9 1535.6 L1581.7 1530.3 L1582.8 1538.4 L1577.6 1537.3 L1582.6 1540.2 L1581.9 1544.3 L1577.6 1547.9 L1606.2 1554.8 L1604.7 1541.8 L1628.0 1560.9 L1650.2 1560.8 L1647.9 1564.6 L1655.9 1566.1 L1651.9 1561.9 L1666.9 1568.3 L1677.4 1575.0 L1676.6 1591.5 L1687.7 1605.7 L1698.8 1599.2 L1699.8 1604.6 L1707.2 1601.1 L1723.4 1612.0 L1747.2 1602.7 L1751.1 1610.5 L1753.6 1608.0 L1775.5 1623.6 L1792.0 1628.4 L1823.9 1621.3 L1826.8 1617.2 L1826.2 1614.9 L1826.9 1613.0 L1828.6 1611.2 L1831.0 1615.5 L1834.5 1611.0 L1829.2 1610.3 L1837.9 1584.9 L1835.8 1579.7 L1844.9 1582.6 L1843.0 1577.3 L1836.4 1577.0 L1840.8 1570.7 L1832.5 1563.0 L1830.4 1552.1 L1837.2 1556.3 L1836.3 1550.6 L1848.5 1549.0 L1855.1 1560.0 L1854.3 1548.5 L1867.9 1543.6 L1860.0 1549.0 L1862.2 1554.0 L1859.4 1561.5 L1864.5 1562.6 L1866.6 1554.1 L1872.2 1550.1 L1869.2 1560.5 L1872.3 1562.0 L1876.3 1551.9 L1871.7 1542.5 L1876.3 1541.4 L1882.2 1563.1 L1884.9 1563.3 L1889.4 1558.1 L1884.8 1538.7 L1936.6 1530.6 L1937.6 1540.8 L1938.5 1531.1 L1947.6 1526.2 L1960.4 1524.9 L1966.2 1530.1 L1976.1 1519.5 L1988.3 1516.4 L1998.7 1520.3 L1988.6 1522.1 L1991.2 1533.4 L1995.9 1535.5 L1995.1 1541.2 L2010.7 1534.6 L2012.8 1541.4 L2018.6 1541.0 L2018.4 1534.0 L2002.2 1523.4 L2003.4 1520.2 L2013.5 1524.0 L2023.0 1535.5 L2025.5 1532.6 L2030.5 1533.0 L2022.3 1541.5 L2026.0 1546.4 L2033.8 1534.1 L2031.7 1542.5 L2182.1 1495.8 L2192.0 1490.1 L2188.8 1482.8 L2191.7 1473.8 L2196.0 1475.7 L2193.1 1484.7 L2198.2 1476.9 L2202.6 1477.5 L2195.8 1487.4 L2208.5 1485.1 L2211.4 1481.6 L2208.4 1479.2 L2224.3 1475.3 L2237.5 1462.7 L2211.1 1460.1 L2205.6 1464.3 L2204.7 1458.1 L2224.5 1455.1 L2218.8 1445.5 L2220.3 1438.9 L2217.7 1442.7 L2215.8 1434.9 L2244.0 1434.5 L2245.7 1425.5 L2248.5 1428.5 L2251.2 1424.1 L2250.6 1420.8 L2248.2 1424.2 L2245.4 1424.5 L2244.3 1416.7 L2248.0 1420.7 L2251.8 1416.5 L2243.6 1414.2 L2218.5 1415.2 L2201.1 1408.9 L2165.9 1406.2 L2142.1 1411.7 L2148.2 1407.5 L2127.6 1406.3 L2121.7 1411.8 L2134.3 1409.3 L2134.8 1412.6 L2116.4 1413.3 L2115.3 1410.0 L2112.1 1415.7 L2117.9 1421.9 L2113.1 1423.8 L2079.1 1426.6 L2065.7 1437.1 L2039.4 1439.3 L2021.6 1451.1 L1996.0 1455.1 L1966.8 1470.4 L1945.7 1472.6 L1940.0 1470.7 L1942.1 1464.3 L1937.5 1459.7 L1894.1 1454.7 L1864.3 1430.9 L1833.7 1437.7 L1824.9 1432.9 L1823.1 1443.2 L1818.0 1448.9 L1818.9 1456.4 L1832.8 1461.5 L1832.9 1467.9 L1827.7 1461.9 L1810.1 1466.6 L1814.5 1461.2 L1810.8 1458.1 L1805.6 1468.6 L1814.3 1471.4 L1813.8 1472.7 L1804.0 1470.6 L1797.4 1479.0 L1793.3 1467.7 L1746.8 1465.2 L1724.6 1443.7 L1720.0 1431.7 L1714.8 1432.6 L1717.5 1436.0 L1713.0 1431.5 L1698.8 1434.7 L1684.3 1427.6 L1677.7 1428.6 L1672.1 1419.0 L1667.2 1421.8 L1674.8 1410.3 L1669.8 1406.4 L1667.2 1415.1 L1666.9 1404.5 L1657.6 1400.1 L1682.8 1390.6 L1686.7 1383.7 L1686.9 1358.0 L1684.0 1349.3 L1686.4 1348.3 L1676.1 1337.5 L1656.2 1337.9 L1643.0 1330.2 L1609.9 1329.5 L1612.8 1325.1 L1605.2 1317.2 L1579.1 1325.0 L1569.4 1340.4 L1558.0 1345.6 L1553.8 1352.8 L1530.7 1347.7 L1515.3 1357.0 L1477.3 1350.3 L1428.0 1358.1 L1400.9 1349.7 L1375.1 1356.1 L1356.9 1350.1 L1339.1 1357.1 L1323.1 1356.7 L1284.9 1329.9 L1266.4 1329.7 L1247.4 1319.1 L1244.0 1321.1 L1225.8 1306.2 L1216.2 1289.0 L1217.7 1285.7 L1213.0 1287.2 L1204.9 1279.1 L1206.5 1276.4 L1202.3 1279.3 L1199.9 1273.8 L1180.0 1270.3 L1159.8 1258.4 L1158.9 1256.1 L1150.9 1248.2 L1148.3 1247.2 L1144.1 1242.4 L1133.6 1240.0 L1129.1 1232.8 L1127.7 1235.6 L1121.5 1220.8 L1093.1 1206.9 L1091.4 1209.9 L1097.7 1213.1 L1095.1 1213.3 L1091.2 1210.0 L1089.3 1203.1 L1075.7 1199.5 L1069.6 1195.4 L1071.5 1192.8 L1067.3 1197.2 L1027.7 1175.0 L1013.5 1175.5 L1001.4 1159.0 L970.9 1161.9 L971.5 1158.0 L963.6 1157.8 L947.0 1139.5 L927.4 1143.5 L905.9 1138.4 L897.6 1122.3 L862.5 1114.7 L856.4 1106.6 L806.6 1073.8 L784.1 1044.3 L765.8 1011.2 L733.8 974.4 L720.3 940.6 L708.2 933.6 L701.9 920.5 L693.1 913.1 L690.2 892.9 L672.0 878.0 L649.2 843.8 L645.2 827.3 L637.3 818.6 L644.6 811.1 L644.6 800.8 L632.7 769.3 L621.8 750.5 L621.4 755.3 L620.6 737.1 L596.9 680.3 L594.0 657.0 L587.6 640.3 L577.7 633.1 L574.7 628.2 L577.3 627.0 L574.6 627.3 L570.0 618.6 L573.3 617.1 L569.2 616.1 L559.8 599.0 L523.0 588.5 L524.6 582.1 L509.3 559.5 L509.6 533.5 L496.1 501.7 L478.6 508.1 L465.4 521.0 L466.9 526.0 L460.9 537.7 L465.2 542.3 L466.0 548.5 L464.8 542.0 L461.2 541.8 L461.6 550.4 L466.0 551.5 L460.5 555.3 L464.1 563.1 L460.7 576.5 L459.4 610.0 L462.0 616.1 L456.3 618.2ZM463.1 613.6 L463.5 609.5 L465.2 613.0 L463.1 613.6ZM969.5 1267.6ZM1150.9 1248.6ZM1246.0 1548.6 L1249.0 1546.7 L1249.7 1549.2 L1248.2 1550.1 L1246.0 1548.6ZM1500.8 1469.2 L1504.9 1467.4 L1507.3 1456.8 L1530.1 1452.2 L1537.4 1459.5 L1507.8 1472.5 L1500.8 1469.2ZM1563.1 1442.4 L1580.6 1432.6 L1590.0 1438.7 L1574.3 1443.5 L1563.1 1442.4ZM1582.7 1544.4 L1585.7 1535.1 L1589.8 1536.7 L1589.8 1545.1 L1582.7 1544.4ZM1591.8 1441.1 L1591.8 1439.3 L1593.6 1441.1 L1591.8 1441.1ZM1592.4 1548.9 L1595.1 1540.8 L1601.2 1543.1 L1601.4 1549.9 L1592.4 1548.9ZM1598.1 1539.9 L1601.5 1537.9 L1603.5 1541.3 L1602.8 1542.6 L1598.1 1539.9ZM1645.3 1446.0 L1660.7 1426.8 L1662.2 1428.0 L1657.6 1433.6 L1660.3 1433.7 L1656.3 1435.3 L1645.3 1446.0ZM1656.8 1437.5ZM1661.7 1432.3 L1672.2 1428.1 L1676.3 1429.3 L1665.8 1435.0 L1661.7 1432.3ZM1683.0 1429.7 L1683.3 1428.4 L1685.0 1429.7 L1683.0 1429.7ZM1738.3 1464.3ZM1818.1 1473.5 L1818.5 1469.2 L1821.0 1473.1 L1818.1 1473.5ZM1824.5 1457.0ZM1831.0 1551.5 L1833.9 1548.9 L1835.0 1553.2 L1831.0 1551.5ZM1833.7 1460.6 L1833.7 1457.8 L1835.0 1456.1 L1833.7 1460.6ZM1835.4 1455.8 L1837.5 1447.5 L1840.3 1446.7 L1837.5 1453.9 L1835.4 1455.8ZM1836.8 1550.3 L1837.0 1548.3 L1838.2 1549.6 L1836.8 1550.3ZM1846.4 1446.4 L1846.0 1445.2 L1846.4 1446.4ZM1994.7 1526.0 L1993.4 1524.9 L1994.8 1525.2ZM2193.3 1470.6 L2202.1 1458.0 L2197.2 1469.4 L2193.3 1470.6Z" fill="#c3cad3" stroke="rgba(60,62,72,.25)" stroke-width="1"/>
 <path d="M492.0 502.3 L487.9 466.0 L490.9 439.0 L485.7 419.8 L478.4 404.4 L425.9 355.8 L409.7 344.5 L362.6 324.8 L323.4 319.7 L303.5 301.2 L295.2 297.0 L282.4 294.0 L259.4 297.7 L248.9 296.1 L242.4 291.8 L230.9 274.0 L220.1 266.4 L202.2 264.1 L169.3 270.2 L158.9 268.5 L116.1 253.7 L93.8 231.9 L82.4 227.1 L72.6 226.6 L58.8 232.2 L43.2 249.1 L26.2 261.9 L9.2 284.0 L1.7 288.2 L-72.8 286.0" fill="none" stroke="#8e99a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M545.0 1108.7 L536.8 1104.8 L521.2 1104.1 L526.4 1072.6 L521.7 1066.6 L508.0 1058.2 L499.2 1048.0 L489.5 1042.9 L490.3 1038.0 L496.4 1033.2 L500.1 1025.8 L501.6 1018.1 L499.6 1001.7 L490.1 975.2 L470.6 960.8 L448.9 934.6 L431.7 924.1 L421.8 908.3 L409.7 899.7 L409.1 895.3 L419.8 868.0 L417.7 852.9 L419.3 843.9 L432.5 824.2 L415.8 808.2 L412.1 801.0 L409.6 778.7 L404.5 775.5 L391.9 775.5 L388.0 771.9 L386.6 767.9 L388.7 754.7 L379.3 733.3 L380.2 728.4 L395.0 707.9 L392.7 699.9 L379.1 687.4 L376.1 681.5 L385.7 652.3 L375.1 619.9 L375.8 612.3 L380.2 605.2 L401.4 597.6 L411.8 589.1 L410.6 566.8 L403.6 530.0 L404.1 518.1 L411.5 504.0 L435.8 479.5 L450.0 450.1 L465.7 431.0 L472.5 411.6 L470.9 401.3 L465.9 393.6" fill="none" stroke="#8e99a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="336" y="397" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="92" fill="#1c1a1f" data-t="mapCity">Zürich</text>
-<text x="640" y="840" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="34" fill="#5f6873" transform="rotate(-38 640 840)">Zürichsee</text>
-<text x="300" y="300" font-family="Manrope,sans-serif" font-size="24" fill="#6a717b">Limmat</text>
-<text x="330" y="690" font-family="Manrope,sans-serif" font-size="24" fill="#6a717b">Sihl</text>
-<text x="70" y="880" font-family="Manrope,sans-serif" font-size="20" fill="#6a717b">47.37° N · 8.54° E</text>
+<text x="336" y="397" font-family="Cormorant Garamond,Georgia,serif" font-weight="500" font-style="italic" font-size="92" fill="#1c1a1f" data-t="mapCity">Zürich</text>
+<text x="640" y="840" font-family="Cormorant Garamond,Georgia,serif" font-weight="500" font-style="italic" font-size="34" fill="#5f6873" transform="rotate(-38 640 840)">Zürichsee</text>
+<text x="300" y="300" font-family="Jost,sans-serif" font-size="24" fill="#6a717b">Limmat</text>
+<text x="330" y="690" font-family="Jost,sans-serif" font-size="24" fill="#6a717b">Sihl</text>
+<text x="70" y="880" font-family="Jost,sans-serif" font-size="20" fill="#6a717b">47.37° N · 8.54° E</text>
 </svg>
         <small>© OpenStreetMap</small>
       </div>
@@ -677,7 +720,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ================= i18n ================= */
 const T={
 en:{nav1:'Work',nav2:'Design a set',nav3:'About Viktoria',nav4:'Training',nav5:'Book',
-eyebrow:'Nail Artist · Zürich',
+eyebrow:'Nail Artist · Zürich',st1:'years in nail artistry',st2:'place · Molfar Beauty Forum 2019',st3h:'Courses',st3:'for nail pros: basics &amp; advanced',
 heroSub:'Manicure, nail design and training in Zürich — from classic nude to couture stiletto.',ctaBook:'Book via Instagram',ctaSet:'Design your own set',
 k1:'Your question first',pathsH:'Classic — or something <em>more interesting?</em>',both:'“I love both.”',
 classic:'Classic',classicTx:'Nude, babyboomer, French and clean shapes — a manicure that keeps up with every day and still looks perfect.',chipExpress:'Express extensions',
@@ -699,7 +742,7 @@ k6:'Booking',zhH:'Zürich. <em>One message is enough.</em>',bookH:'Appointments 
 fLine:'Viktoria Bondaleeva · Nail Artist · Zürich',credit:'Website draft by Julia &amp; Robin Mirku',
 altHero:'Silver chrome stilettos in front of a face — work by Vi Bond Style',altHero2:'Red and black stilettos with silver jewellery',altClassic:'Classic babyboomer nails in almond shape',altCreative:'Black stilettos with chrome elements',altVik:'Viktoria Bondaleeva in Zürich',altTrain:'Sculpted clear stilettos with 3D flowers'},
 ru:{chNude:'Нюд',chBb:'Беби-бумер',chFr:'Френч',chChrome:'Хром',chSt:'Стилеты',fArt:'Арт',mapCity:'Цюрих',nav1:'Работы',nav2:'Собрать сет',nav3:'О Виктории',nav4:'Обучение',nav5:'Запись',
-eyebrow:'Мастер маникюра · Цюрих',
+eyebrow:'Мастер маникюра · Цюрих',st1:'лет в ногтевом сервисе',st2:'место · Molfar Beauty Forum 2019',st3h:'Курсы',st3:'для мастеров: база и повышение квалификации',
 heroSub:'Маникюр, дизайн ногтей и обучение в Цюрихе — от классического нюда до кутюрных стилетов.',ctaBook:'Записаться в Instagram',ctaSet:'Собрать свой сет',
 k1:'Сначала ваш вопрос',pathsH:'Классика — или что-нибудь <em>поинтереснее?</em>',both:'«Я люблю и то, и другое.»',
 classic:'Классика',classicTx:'Нюд, беби-бумер, френч и чистая форма — маникюр, который выдерживает любой день и при этом безупречен.',chipExpress:'Экспресс-наращивание',
