@@ -278,6 +278,19 @@ footer{padding:clamp(90px,12vw,170px) 0 40px}
 .f-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:40px;font-size:14px;color:var(--mu)}
 .f-row a{text-decoration:none;color:var(--tx)}
 .f-row a:hover{color:#fff;text-decoration:underline}
+
+/* === 05.12: schwarze Seide + Silber-Metallic === */
+:root{--bg:#0e0d10;--s1:rgba(20,18,23,.66);--metal:linear-gradient(135deg,rgba(240,241,245,.62),rgba(120,122,130,.14) 28%,rgba(232,234,240,.50) 52%,rgba(100,102,110,.12) 76%,rgba(225,227,233,.46))}
+html{background:#0c0b0e}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#0c0b0e url(img/silk.webp) center/cover no-repeat;pointer-events:none}
+.path,.c-stage,.c-ctrl,.sum,.fact,.car,.cout-t,.course,.map,.book{border:1px solid transparent;background:linear-gradient(var(--s1),var(--s1)) padding-box,var(--metal) border-box;backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 30px 60px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.tile{background:rgba(20,18,23,.6)}
+.top{background:rgba(12,11,14,.62)}
+.h-pic2{border-color:#0e0d10}
+.h-pic1::after{border-color:rgba(225,227,233,.5)}
+.chrome{background:linear-gradient(100deg,#7d8088 0%,#ffffff 18%,#9b9ea6 34%,#f1f2f5 50%,#6f727a 68%,#e9eaee 84%,#a9acb3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .2em 0;margin-bottom:-.2em}
+h1 .l2{display:inline-block}
 </style>
 </head>
 <body>
