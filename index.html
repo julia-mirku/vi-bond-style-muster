@@ -632,6 +632,25 @@ a.map{text-decoration:none;color:inherit;cursor:pointer}
 .cmp,html .cmp{aspect-ratio:1536/1030!important;max-height:none!important;width:min(100%,calc((var(--vh) - 40px)*1536/1030));margin-left:auto;margin-right:auto}
 .cmp img{object-position:50% 50%!important}
 
+/* === 05.12 abends: Regeln für alle Seiten === */
+/* Karte kompakt: Text links, Karte rechts, gleiche Höhe wie der Text */
+.zh{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.zh .book{order:-1}
+.zh .map{max-height:none!important;height:auto;min-height:300px}
+.zh .map svg{position:absolute;inset:0;width:100%;height:100%!important;flex:none}
+@media (max-width:860px){.zh{grid-template-columns:1fr}.zh .map{min-height:0;aspect-ratio:4/3}}
+/* keine Nummern 01/02/… an den Blöcken */
+.kicker b{display:none!important}
+/* schmaler Fuss */
+footer{padding:22px 0 20px!important;border-top:1px solid rgba(240,234,231,.08);margin-top:clamp(40px,6vh,72px)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 28px;flex-wrap:wrap}
+.f-big{font-size:clamp(26px,2.4vw,34px)!important;line-height:1;letter-spacing:0}
+.f-row{margin-top:0!important;gap:4px 22px;font-size:13px;align-items:center}
+.f-row a{min-height:36px}
+@media (max-width:860px){footer .wrap{flex-direction:column;align-items:flex-start}.f-row{flex-direction:column;align-items:flex-start;gap:2px}}
+/* Hintergrund nicht einfarbig: in «Über Viktoria»/«Schulung» schimmert die Seide leicht durch */
+#about::before,#training::before{background:rgba(28,25,31,.84)}
+
 /* === Umschalter Dunkel / Grau === */
 :root{--vb:36px;--hh:100px}
 .top{top:var(--vb);height:calc(var(--hh) - var(--vb))}
@@ -715,7 +734,7 @@ html.ideas .sw.bottles button[aria-pressed="true"]::before{background:#1c1a1f}
 .both span::after,.motto span::after{background:#8C8F97}
 .path,.c-stage,.c-ctrl,.sum,.fact,.car,.cout-t,.course,.map,.book,.look{background:#fff;border:1px solid rgba(28,26,31,.08);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 18px 40px -24px rgba(28,26,31,.18),0 1px 2px rgba(28,26,31,.06)}
 .tile{background:#E8E6E8}
-#about::before,#training::before{background:#F4F2F3}
+#about::before,#training::before{background:rgba(244,242,243,.8)}
 #about .path,#about .fact,#about .car,#about .cout-t,#training .course,#training .book{background:#fff}
 .about figure{--mat:#E8E6E8}
 .about figure::before{border-color:rgba(140,143,151,.55)}
@@ -736,6 +755,8 @@ html.ideas .sw.bottles button[aria-pressed="true"]::before{background:#1c1a1f}
 .h-stats li{background:#fff;border-color:rgba(28,26,31,.08);border-top-color:rgba(140,143,151,.6);box-shadow:0 12px 28px -18px rgba(28,26,31,.25)}
 .h-stats li:is(:hover,:active){border-top-color:#5f5a63}
 .h-pics .nail{box-shadow:0 0 0 7px #dcdcdf,0 0 0 8px rgba(28,26,31,.3),0 24px 50px -26px rgba(20,20,30,.5)}
+
+footer{border-top-color:rgba(28,26,31,.1)}
 
 .map svg path[fill="#2a252e"]{fill:#e2e1e5;stroke:rgba(60,62,72,.45)}
 .map svg path[fill="#323843"]{fill:#c3cad3;stroke:rgba(60,62,72,.25)}
@@ -972,7 +993,7 @@ html.ideas .sw.bottles button[aria-pressed="true"]::before{background:#1c1a1f}
     <h2 class="reveal" data-t="zhH">Zürich. <em>Eine Nachricht genügt.</em></h2>
     <div class="zh">
       <a class="map reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Zürich in Google Maps öffnen" data-ta="aria-label:mapAria"><span class="map-go"><span data-t="mapGo">In Google Maps öffnen</span> ↗</span>
-        <svg viewBox="40 150 920 760" role="img" aria-label="Zürich" data-ta="aria-label:city" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="40 150 920 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Zürich" data-ta="aria-label:city" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(210,211,216,.10)"/></pattern></defs>
 <rect x="0" y="0" width="1000" height="1000" fill="url(#dots)"/>
 <path d="M78.3 415.7 L89.0 427.8 L130.3 433.3 L163.6 458.5 L174.9 456.1 L175.8 464.8 L171.3 472.7 L151.5 487.2 L149.0 499.0 L171.8 517.5 L176.3 535.0 L204.3 543.8 L212.2 540.6 L226.4 548.6 L236.0 562.6 L239.2 579.8 L248.3 588.0 L247.5 596.8 L264.8 605.5 L273.3 620.9 L294.5 640.6 L296.1 649.2 L291.4 658.2 L313.0 695.5 L311.0 705.9 L314.0 714.9 L307.2 731.2 L312.6 753.4 L307.0 784.6 L318.2 801.0 L338.6 789.4 L345.7 791.8 L360.7 783.8 L407.5 775.7 L409.9 763.4 L415.8 765.5 L433.5 758.4 L433.7 752.6 L439.3 751.8 L442.7 741.4 L461.9 737.1 L487.3 706.0 L589.8 630.1 L607.4 625.3 L610.0 630.9 L645.8 618.0 L661.8 603.4 L669.5 604.4 L679.6 591.4 L700.8 589.3 L712.7 599.5 L750.6 605.2 L752.4 595.8 L761.2 586.8 L784.5 588.2 L793.7 581.8 L807.4 581.5 L835.2 588.4 L849.8 579.9 L831.9 562.0 L837.3 546.8 L823.1 537.9 L803.1 536.0 L803.6 528.8 L807.3 528.1 L804.2 516.2 L812.3 511.3 L815.9 501.9 L811.6 492.5 L798.6 494.2 L791.4 501.7 L765.4 489.6 L743.4 461.5 L731.0 452.8 L731.7 448.7 L726.4 443.7 L728.8 439.1 L725.0 431.3 L727.1 427.0 L702.3 401.6 L705.2 397.3 L693.7 393.1 L699.3 386.7 L707.6 390.5 L711.1 383.7 L709.1 381.0 L682.6 366.4 L685.5 359.2 L682.5 352.0 L675.2 350.5 L671.2 363.8 L666.0 363.9 L671.4 340.5 L695.5 322.4 L688.2 315.9 L702.1 308.1 L710.3 313.7 L715.4 307.4 L723.4 310.5 L727.2 298.5 L716.6 294.1 L722.7 279.0 L712.1 274.6 L722.1 249.6 L727.4 248.4 L621.8 215.5 L620.0 211.5 L625.7 199.7 L624.7 160.3 L618.5 167.4 L606.3 165.2 L597.2 183.0 L579.3 188.4 L570.9 171.5 L540.0 155.3 L555.8 124.9 L551.5 120.4 L545.1 92.0 L491.8 77.8 L494.1 87.1 L479.8 84.4 L478.8 89.3 L451.1 80.2 L437.6 79.2 L436.1 83.0 L415.2 76.0 L411.5 88.2 L385.8 84.1 L359.7 90.8 L313.4 66.3 L242.6 89.7 L236.8 97.6 L238.4 110.1 L262.6 124.7 L261.2 132.6 L265.3 135.5 L261.7 145.5 L254.5 143.1 L243.9 150.5 L224.9 141.2 L223.1 151.9 L214.7 153.2 L208.0 146.9 L205.3 162.1 L170.2 180.2 L174.3 188.9 L165.3 203.2 L168.6 210.3 L175.3 208.4 L178.4 218.7 L185.6 220.9 L191.1 210.4 L205.5 212.2 L197.6 226.6 L205.7 230.2 L204.6 249.1 L206.0 255.7 L209.6 256.3 L209.4 264.0 L164.0 269.6 L157.2 288.5 L165.5 291.7 L163.5 297.1 L155.2 293.9 L152.9 299.9 L189.1 314.6 L187.1 320.6 L180.5 321.6 L182.3 328.1 L151.7 320.4 L162.6 334.4 L162.1 348.9 L153.0 344.6 L135.0 365.7 L130.6 379.1 L119.9 393.4 L123.6 402.5 L116.3 401.6 L113.6 412.7 L78.3 415.7Z" fill="#2a252e" stroke="rgba(210,211,216,.55)" stroke-width="1.6" stroke-linejoin="round"/>
