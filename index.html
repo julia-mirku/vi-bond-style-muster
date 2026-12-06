@@ -688,6 +688,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 /* === Zeilen: kein einzelnes Wort in der letzten Zeile (06.12) === */
 p,li,blockquote,figcaption,dd,small{text-wrap:pretty}
 h1,h2,h3,h4,.h-stats span{text-wrap:balance}
+@media (max-width:560px){.h-stats{grid-template-columns:1fr 1fr!important;row-gap:22px;column-gap:16px!important}.h-stats li:nth-child(3){grid-column:1/-1}}
 @media (max-width:560px){.h-stats{column-gap:6px}.h-stats li{padding-left:12px!important}.h-stats span{font-size:12px}}
 @media (max-width:420px){html[lang=ru] h2[data-t=trainH]{font-size:min(30px,calc((100vw - 48px)/11.9))}}
 .nw{white-space:nowrap}
