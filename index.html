@@ -681,6 +681,10 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   .h-ki{top:calc(var(--hh) + 6px);bottom:auto}
 }
 
+/* === Zahlen: gerade Ziffern + Chrom-Tropfen statt Rot (06.12) === */
+.h-stats b{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.h-stats li::after{background:radial-gradient(circle at 34% 26%,#fff 0 14%,rgba(255,255,255,0) 34%),linear-gradient(165deg,#fbfbfd 0%,#b9bbc2 30%,#eef0f3 50%,#7c7f87 76%,#d6d8dd 100%);box-shadow:0 0 0 1px rgba(225,227,233,.5),0 4px 10px -3px rgba(0,0,0,.6)}
+
 /* === Zeilen: kein einzelnes Wort in der letzten Zeile (06.12) === */
 p,li,blockquote,figcaption,dd,small{text-wrap:pretty}
 h1,h2,h3,h4,.h-stats span{text-wrap:balance}
@@ -710,7 +714,7 @@ html[lang=ru] h2[data-t=trainH]{max-width:none}
 .h-stats li{background:none!important;box-shadow:none!important}
 .h-stats::before{background:radial-gradient(ellipse at 45% 50%,rgba(240,240,242,.9) 0,rgba(240,240,242,.72) 45%,rgba(240,240,242,0) 72%)}
 .h-stats li::before{background:linear-gradient(180deg,rgba(60,62,72,0),rgba(60,62,72,.5) 22%,rgba(60,62,72,.35) 70%,rgba(60,62,72,0))}
-.h-stats li::after{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.7) 0 12%,transparent 30%),linear-gradient(160deg,#9A1F33,#5E0F1D);box-shadow:0 0 0 1px rgba(255,255,255,.8),0 4px 10px -4px rgba(40,20,30,.45)}
+.h-stats li::after{background:radial-gradient(circle at 34% 26%,#fff 0 14%,rgba(255,255,255,0) 34%),linear-gradient(165deg,#f4f5f7 0%,#a7aab2 30%,#e6e8ec 50%,#5f636b 76%,#c4c7cd 100%);box-shadow:0 0 0 1px rgba(70,72,80,.35),0 4px 10px -4px rgba(30,30,40,.45)}
 .h-stats b::after{background:linear-gradient(90deg,#5f5a63,rgba(95,90,99,0))}
 
 .h-scene{background-image:url(img/hero_scene_light.webp)}
