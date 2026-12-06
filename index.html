@@ -653,6 +653,17 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
 /* Stat-Karten Telefon: grosses Wort passt ganz in die Karte */
 @media (max-width:860px){.h-stats li{padding-left:10px!important;padding-right:10px!important}.h-stats b{font-size:clamp(19px,5.6vw,34px)!important;white-space:nowrap}}
+/* === Zahlen 20+ / 1. / Kurse: statt Kästen Silberfaden mit Kirsch-Nagel (06.12) === */
+.h-stats li{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:2px 0 4px 20px!important;position:relative}
+.h-stats li::before{content:"";position:absolute;left:3px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(201,203,209,0),rgba(225,227,233,.75) 22%,rgba(201,203,209,.55) 70%,rgba(201,203,209,0));transition:opacity .3s}
+.h-stats li::after{content:"";position:absolute;left:0;top:10px;width:7px;height:12px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.75) 0 12%,transparent 30%),linear-gradient(160deg,#B3263C,#6E1222);box-shadow:0 0 0 1px rgba(225,227,233,.45),0 4px 10px -3px rgba(0,0,0,.6);transition:top .5s cubic-bezier(.2,.7,.2,1)}
+.h-stats b::after{content:"";display:block;width:30px;height:1px;margin:9px 0 2px;background:linear-gradient(90deg,#C9CBD1,rgba(201,203,209,0));transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.h-stats li:is(:hover,:active){translate:none!important}
+.h-stats li:is(:hover,:active)::after{top:calc(100% - 22px)}
+.h-stats li:is(:hover,:active) b::after{width:64px}
+.h-stats{position:relative;isolation:isolate}
+.h-stats::before{content:"";position:absolute;inset:-26px -40px -26px -30px;z-index:-1;background:radial-gradient(ellipse at 45% 50%,rgba(14,13,16,.78) 0,rgba(14,13,16,.62) 45%,rgba(14,13,16,0) 72%);pointer-events:none}
+@media (max-width:860px){.h-stats::before{inset:-18px -12px -18px -12px}.h-stats li{padding:2px 0 4px 16px!important}.h-stats b{font-size:clamp(19px,5.6vw,34px)!important}}
 /* === Premium-Kopf: Szene (Higgsfield) hinter dem Hero, ohne Naht === */
 .hero{position:relative;isolation:isolate}
 .h-scene{position:absolute;left:0;right:0;top:0;bottom:-6vh;z-index:-1;pointer-events:none;
@@ -685,6 +696,12 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @media (max-width:860px){.vw-a{min-height:30px;line-height:30px;padding:0 16px}.vw-bar{transition:transform .3s}.top{transition:top .3s,background .3s}html.vw-off .vw-bar{transform:translateY(-100%)}html.vw-off .top{top:0}}
 </style>
 <style id="thGrey" media="not all">
+.h-stats li{background:none!important;box-shadow:none!important}
+.h-stats::before{background:radial-gradient(ellipse at 45% 50%,rgba(240,240,242,.9) 0,rgba(240,240,242,.72) 45%,rgba(240,240,242,0) 72%)}
+.h-stats li::before{background:linear-gradient(180deg,rgba(60,62,72,0),rgba(60,62,72,.5) 22%,rgba(60,62,72,.35) 70%,rgba(60,62,72,0))}
+.h-stats li::after{background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.7) 0 12%,transparent 30%),linear-gradient(160deg,#9A1F33,#5E0F1D);box-shadow:0 0 0 1px rgba(255,255,255,.8),0 4px 10px -4px rgba(40,20,30,.45)}
+.h-stats b::after{background:linear-gradient(90deg,#5f5a63,rgba(95,90,99,0))}
+
 .h-scene{background-image:url(img/hero_scene_light.webp)}
 .h-scene::after{background:linear-gradient(90deg,rgba(236,236,239,.6) 0,rgba(236,236,239,.15) 60%,rgba(236,236,239,0) 100%)}
 .h-ki{color:rgba(28,26,31,.55)}
@@ -796,13 +813,13 @@ footer{border-top-color:rgba(28,26,31,.1)}
 .vw-a{color:#1c1a1f}
 .vw-a[aria-pressed="true"]{background:#1c1a1f;color:#fff}
 </style>
-<script>try{if(/[?&]v=(grau|grey|hell)\b/.test(location.search))document.getElementById('thGrey').media='all';document.documentElement.classList.add('ideas')}catch(e){}</script>
+<script>try{if(!/[?&]v=(dunkel|dark)\b/.test(location.search))document.getElementById('thGrey').media='all';document.documentElement.classList.add('ideas')}catch(e){}</script>
 </head>
 <body>
 
 <div class="vw-bar" role="group" aria-label="Variante">
   <span class="vw-l" data-t="vwL">Variante wählen</span>
-  <span class="vw-b"><button type="button" class="vw-a" data-theme="dark" aria-pressed="true" data-t="vwD">Dunkel</button><button type="button" class="vw-a" data-theme="grey" aria-pressed="false" data-t="vwG">Grau</button></span>
+  <span class="vw-b"><button type="button" class="vw-a" data-theme="grey" aria-pressed="true" data-t="vwG">Grau</button><button type="button" class="vw-a" data-theme="dark" aria-pressed="false" data-t="vwD">Dunkel</button></span>
 </div>
 <header class="top" id="top">
   <div class="wrap">
@@ -3694,10 +3711,10 @@ setLang(start);
     var g=t==='grey';st.media=g?'all':'not all';
     if(meta)meta.content=g?'#d7d7da':'#19161b';
     document.querySelectorAll('.vw-a[data-theme]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.theme===t))});
-    if(push){try{var u=new URL(location.href);if(g)u.searchParams.set('v','grau');else u.searchParams.delete('v');history.replaceState(null,'',u)}catch(e){}}
+    if(push){try{var u=new URL(location.href);if(g)u.searchParams.delete('v');else u.searchParams.set('v','dunkel');history.replaceState(null,'',u)}catch(e){}}
   }
   var q=null;try{q=new URLSearchParams(location.search).get('v')}catch(e){}
-  set(q==='grau'||q==='grey'||q==='hell'?'grey':'dark',false);
+  set(q==='dunkel'||q==='dark'?'dark':'grey',false);
   document.querySelectorAll('.vw-a[data-theme]').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.theme,true)})});
   var ly=scrollY,h=document.documentElement;
   addEventListener('scroll',function(){var y=scrollY,m=innerWidth<=860&&!document.body.classList.contains('menu-open');
