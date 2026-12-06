@@ -681,6 +681,17 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   .h-ki{top:calc(var(--hh) + 6px);bottom:auto}
 }
 
+/* === Zeilen: kein einzelnes Wort in der letzten Zeile (06.12) === */
+p,li,blockquote,figcaption,dd,small{text-wrap:pretty}
+h1,h2,h3,h4,.h-stats span{text-wrap:balance}
+@media (max-width:560px){.h-stats{column-gap:6px}.h-stats li{padding-left:12px!important}.h-stats span{font-size:12px}}
+@media (max-width:420px){html[lang=ru] h2[data-t=trainH]{font-size:min(30px,calc((100vw - 48px)/11.9))}}
+.nw{white-space:nowrap}
+.h-stats .nwd,.h-stats .nws{display:inline;margin:0;padding:0;font:inherit}
+@media (min-width:375px){.h-stats .nws{white-space:nowrap}}
+@media (min-width:561px){.h-stats .nwd{white-space:nowrap}}
+html[lang=ru] h2[data-t=trainH]{max-width:none}
+
 /* === Umschalter Dunkel / Grau === */
 :root{--vb:36px;--hh:100px}
 .top{top:var(--vb);height:calc(var(--hh) - var(--vb))}
@@ -861,9 +872,9 @@ footer{border-top-color:rgba(28,26,31,.1)}
     </div>
     <div class="h-copy">
       <ul class="h-stats">
-        <li><b class="chrome">20+</b><span data-t="st1">Jahre im Nagelhandwerk</span></li>
+        <li><b class="chrome">20+</b><span data-t="st1">Jahre <span class="nws">im Nagelhandwerk</span></span></li>
         <li><b class="chrome" data-t="st2h">1.</b><span data-t="st2">Platz · Molfar Beauty Forum 2019</span></li>
-        <li><b class="chrome" data-t="st3h">Kurse</b><span data-t="st3">für Nagelprofis: Basis &amp; Weiterbildung</span></li>
+        <li><b class="chrome" data-t="st3h">Kurse</b><span data-t="st3">für Nagelprofis: Basis &amp;&nbsp;Weiterbildung</span></li>
       </ul>
       <p class="h-sub" data-t="heroSub">Maniküre, Nageldesign und Schulungen in Zürich – vom klassischen Nude bis zu Couture-Stilettos.</p>
       <div class="h-btns">
@@ -981,7 +992,7 @@ footer{border-top-color:rgba(28,26,31,.1)}
       </div>
     </div>
     <div class="facts">
-      <div class="fact reveal"><strong class="sm chrome" data-t="f1h">Erfahrung</strong><p data-t="f1">Über 20 Jahre im Nagelhandwerk – von Acryl und Gel bis Polygel und 3D-Modellage.</p></div>
+      <div class="fact reveal"><strong class="sm chrome" data-t="f1h">Erfahrung</strong><p data-t="f1">Über 20 Jahre im Nagelhandwerk – von Acryl und Gel bis Polygel und&nbsp;<span class="nw">3D-Modellage.</span></p></div>
       <div class="fact reveal"><strong class="sm chrome" data-t="f2h">Siegerin</strong><p data-t="f2">1. Platz am «Molfar Beauty Forum 2019» – dazu ein 1. Platz in der Kategorie Maniküre (Mai 2019).</p></div>
       <div class="fact reveal"><strong class="sm chrome" data-t="f3h">Podest</strong><p data-t="f3">Mehrfache Preisträgerin regionaler und internationaler Wettbewerbe sowie der Ukrainischen Meisterschaft in Modellage und Nageldesign.</p></div>
       <div class="fact reveal"><strong class="sm chrome">ViBond Style</strong><p data-t="f4">Gründerin und Ausbilderin des gleichnamigen Schulungsstudios in Odessa – heute in Zürich.</p></div>
@@ -996,7 +1007,7 @@ footer{border-top-color:rgba(28,26,31,.1)}
       <div class="cout-t reveal">
         <p class="kicker" style="margin:0"><span data-t="coutK">Wettbewerb &amp; Fotoshootings</span></p>
         <h3 data-t="coutH">Couture für die Bühne <em>und die Kamera</em></h3>
-        <p data-t="coutTx">Kopfschmuck, Masken, Brillen, Nägel wie Skulpturen: Auf Wettbewerben und in Shootings entstand Viktorias Liebe zum Experiment.<br>Ihre Lieblingskategorie war das Poster, dazu kamen Objektdekoration und Online-Wettbewerbe.</p>
+        <p data-t="coutTx">Kopfschmuck, Masken, Brillen, Nägel wie Skulpturen: Auf Wettbewerben und in Shootings entstand Viktorias Liebe zum Experiment.<br>Ihre Lieblingskategorie war das Poster, dazu kamen Objektdekoration und&nbsp;<span class="nw">Online-Wettbewerbe.</span></p>
         <p data-t="coutTx2">In Zürich arbeitet sie heute an kreativen Kollaborationen mit Stylistinnen und Visagistinnen.</p>
         <p class="tags">#creativecollab · #nailszürich</p>
         <div class="car-th" id="carTh"></div>
@@ -1052,8 +1063,8 @@ footer{border-top-color:rgba(28,26,31,.1)}
         <small>© OpenStreetMap</small>
       </a>
       <div class="book reveal">
-        <h3 data-t="bookH">Termine per Direktnachricht</h3>
-        <p data-t="bookTx">Viktoria arbeitet in Zürich.<br>Termine, Fragen zu Designs und Schulungsanfragen laufen über Instagram – schreiben Sie ihr einfach eine Direktnachricht, gern mit einem Foto Ihres Wunsch-Sets.</p>
+        <h3 data-t="bookH">Termine per&nbsp;Direktnachricht</h3>
+        <p data-t="bookTx">Viktoria arbeitet in Zürich.<br>Termine, Fragen zu Designs und Schulungsanfragen laufen über Instagram – schreiben Sie ihr einfach eine Direktnachricht, gern mit einem Foto Ihres&nbsp;<span class="nw">Wunsch-Sets.</span></p>
         <a class="btn btn-red" href="https://ig.me/m/vi_bond_style" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-t="ctaWrite">Nachricht an Viktoria</span></a>
         <div class="others">
           <h4 data-t="othersH">Mehr von Viktoria</h4>
@@ -1066,9 +1077,9 @@ footer{border-top-color:rgba(28,26,31,.1)}
       <div>
         <h3 data-t="lookH">Komplett-Look: <em>Nägel, Haare, Face Art</em></h3>
         <p data-t="lookTx">Für Shootings und besondere Anlässe: Viktoria gestaltet auch Flechtfrisuren und Face Art.<br>Fragen Sie per Direktnachricht nach dem ganzen Look.</p>
-        <p class="gift" data-t="gift">Als Geschenk?<br>Fragen Sie Viktoria nach einem Gutschein.</p>
+        <p class="gift" data-t="gift">Als Geschenk? Fragen Sie Viktoria nach einem Gutschein.</p>
       </div>
-      <div class="look-l"><a class="btn btn-red" href="https://ig.me/m/vi_bond_style" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-t="lookBtn">Nach dem Komplett-Look fragen</span></a>
+      <div class="look-l"><a class="btn btn-red" href="https://ig.me/m/vi_bond_style" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-t="lookBtn">Nach dem <span class="nw">Komplett-Look</span>&nbsp;fragen</span></a>
 </div>
     </div>
   </div>
@@ -1099,7 +1110,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ================= i18n ================= */
 const T={
 en:{mapGo:'Open in Google Maps',mapAria:'Open Zurich in Google Maps',vikCap:'Viktoria Bondaleeva · Zurich',nav1:'Work',nav2:'Design a set',nav3:'About Viktoria',nav4:'Training',nav5:'Book',
-eyebrow:'Nail Artist · Zurich',vwL:'Choose a version',vwD:'Dark',vwG:'Grey',vwI:'Ideas',vwOn:'On',vwOff:'Off',heroKi:'Mood image (AI)',altCmp:'The same hand: classic nude on the left, creative chrome on the right (AI visual)',cmpAria:'Classic – Creative',ki:'AI visual',lookH:'The complete look: <em>nails, hair, face art</em>',lookTx:'For photo shoots and special occasions, Viktoria also does braids and face art.<br>Send her a direct message and ask about the complete look.',gift:'Looking for a gift?<br>Ask Viktoria about a gift voucher.',lookBtn:'Ask about the complete look',city:'Zurich',mapCity:'Zurich',mapLake:'Lake Zurich',ariaNav:'Navigation',ariaFilter:'Filter',ariaGallery:'Gallery',st2h:'1st',chBb:'Baby boomer',chPedi:'Pedicure',fArt:'Nail art',faceArt:'Face art',st1:'years in nail artistry',st2:'place · Molfar Beauty Forum 2019',st3h:'Courses',st3:'for nail pros: basics &amp; advanced',
+eyebrow:'Nail Artist · Zurich',vwL:'Choose a version',vwD:'Dark',vwG:'Grey',vwI:'Ideas',vwOn:'On',vwOff:'Off',heroKi:'Mood image (AI)',altCmp:'The same hand: classic nude on the left, creative chrome on the right (AI visual)',cmpAria:'Classic – Creative',ki:'AI visual',lookH:'The complete look: <em>nails, hair, face art</em>',lookTx:'For photo shoots and special occasions, Viktoria also does braids and face art.<br>Send her a direct message and ask about the complete look.',gift:'Looking for a gift? Ask Viktoria about a gift voucher.',lookBtn:'Ask about the complete look',city:'Zurich',mapCity:'Zurich',mapLake:'Lake Zurich',ariaNav:'Navigation',ariaFilter:'Filter',ariaGallery:'Gallery',st2h:'1st',chBb:'Baby boomer',chPedi:'Pedicure',fArt:'Nail art',faceArt:'Face art',st1:'years in nail&nbsp;artistry',st2:'place · Molfar Beauty Forum 2019',st3h:'Courses',st3:'for nail pros: basics &amp;&nbsp;advanced',
 heroSub:'Manicure, nail design and training in Zurich — from classic nudes to couture stilettos.',ctaBook:'Book via Instagram',ctaSet:'Design your own set',
 k1:'First, the big question',pathsH:'Classic — or something <em>more interesting?</em>',both:'‘I love both.’',
 classic:'Classic',classicTx:'Nude, baby boomer, French and clean shapes — a manicure that keeps up with everyday life and still looks immaculate.',chipExpress:'Express extensions',
@@ -1120,23 +1131,23 @@ techH:'Techniques from her repertoire',motto:'‘I teach people to love their wo
 k6:'Booking',zhH:'Zurich. <em>One message is enough.</em>',bookH:'Appointments by direct message',bookTx:'Viktoria works in Zurich.<br>Appointments, design questions and training enquiries all go through Instagram — just send her a direct message, ideally with a photo of the set you have in mind.',ctaWrite:'Message Viktoria',othersH:'More from Viktoria',braids:'Braids',
 fLine:'Viktoria Bondaleeva · Nail Artist · Zurich',credit:'Website draft by Julia &amp; Robin Mirku',
 altHero:'Silver chrome stilettos in front of a face — work by Vi Bond Style',altHero2:'Red and black stilettos with silver jewellery',altClassic:'Classic baby boomer nails in almond shape',altCreative:'Black stilettos with chrome elements',altVik:'Viktoria Bondaleeva in Zurich',altTrain:'Sculpted clear stilettos with 3D flowers'},
-ru:{mapGo:'Открыть в Google Maps',mapAria:'Открыть Цюрих в Google Maps',vikCap:'Виктория Бондалеева · Цюрих',chNude:'Нюд',chBb:'Беби-бумер',chFr:'Френч',chChrome:'Хром',chSt:'Стилеты',fArt:'Арт',mapCity:'Цюрих',city:'Цюрих',altCmp:'Одна и та же рука: слева классический нюд, справа креативный хром (визуал ИИ)',cmpAria:'Классика – Креатив',ki:'Визуал ИИ',lookH:'Образ целиком: <em>ногти, волосы, фейс-арт</em>',lookTx:'Для съёмок и особых случаев Виктория делает ещё и косы, и фейс-арт.<br>Напишите ей в директ и спросите про образ целиком.',gift:'Ищете подарок?<br>Спросите у Виктории про подарочный сертификат.',lookBtn:'Спросить про образ целиком',name:'Виктория Бондалеева',citeName:'— Виктория Бондалеева',mapLake:'Цюрихское озеро',mapLimmat:'Лиммат',mapSihl:'Зиль',ariaNav:'Навигация',ariaFilter:'Фильтр',ariaGallery:'Галерея',st2h:'1‑е',chPedi:'Педикюр',faceArt:'Фейс-арт',nav1:'Работы',nav2:'Собрать сет',nav3:'О Виктории',nav4:'Обучение',nav5:'Запись',
-eyebrow:'Мастер маникюра · Цюрих',vwL:'Выберите вариант',vwD:'Тёмная',vwG:'Серая',vwI:'Идеи',vwOn:'Вкл',vwOff:'Выкл',heroKi:'Атмосферное фото (ИИ)',st1:'лет в ногтевом сервисе',st2:'место · Molfar Beauty Forum 2019',st3h:'Курсы',st3:'для мастеров: база и повышение квалификации',
+ru:{mapGo:'Открыть в Google Maps',mapAria:'Открыть Цюрих в Google Maps',vikCap:'Виктория Бондалеева · Цюрих',chNude:'Нюд',chBb:'Беби-бумер',chFr:'Френч',chChrome:'Хром',chSt:'Стилеты',fArt:'Арт',mapCity:'Цюрих',city:'Цюрих',altCmp:'Одна и та же рука: слева классический нюд, справа креативный хром (визуал ИИ)',cmpAria:'Классика – Креатив',ki:'Визуал ИИ',lookH:'Образ целиком: <em>ногти, волосы, фейс-арт</em>',lookTx:'Для съёмок и особых случаев Виктория делает ещё и косы, и фейс-арт.<br>Напишите ей в директ и спросите про образ целиком.',gift:'Ищете подарок? Спросите у Виктории про подарочный&nbsp;сертификат.',lookBtn:'Спросить про образ целиком',name:'Виктория Бондалеева',citeName:'— Виктория Бондалеева',mapLake:'Цюрихское озеро',mapLimmat:'Лиммат',mapSihl:'Зиль',ariaNav:'Навигация',ariaFilter:'Фильтр',ariaGallery:'Галерея',st2h:'1‑е',chPedi:'Педикюр',faceArt:'Фейс-арт',nav1:'Работы',nav2:'Собрать сет',nav3:'О Виктории',nav4:'Обучение',nav5:'Запись',
+eyebrow:'Мастер маникюра · Цюрих',vwL:'Выберите вариант',vwD:'Тёмная',vwG:'Серая',vwI:'Идеи',vwOn:'Вкл',vwOff:'Выкл',heroKi:'Атмосферное фото (ИИ)',st1:'лет в <span class="nws">ногтевом сервисе</span>',st2:'место · Molfar Beauty Forum 2019',st3h:'Курсы',st3:'для мастеров: база и <span class="nwd">повышение квалификации</span>',
 heroSub:'Маникюр, дизайн ногтей и обучение в Цюрихе — от классического нюда до кутюрных стилетов.',ctaBook:'Записаться через Instagram',ctaSet:'Собрать свой сет',
 k1:'Что вам ближе?',pathsH:'Классика — или что-нибудь <em>поинтереснее?</em>',both:'«Я люблю и то, и другое.»',
 classic:'Классика',classicTx:'Нюд, беби-бумер, френч и чистая форма — маникюр, который держится в любой ситуации и всегда выглядит безупречно.',chipExpress:'Экспресс-наращивание',
 expressQ:'«Наращивание за 40 минут. — Когда отвалится? — Когда сама сниму 😌»',
 creative:'Креатив',creativeTx:'Хром, кристаллы, 3D-лепка и длинные стилеты — ногти, которые говорят за вас: для съёмки или на каждый день.',chipCrystals:'Кристаллы',chip3d:'3D-лепка',longQ:'«Для любителей длинных ногтей.»',
-k2:'Из мастерской',workH:'Работы, которые <em>невозможно не заметить</em>',fAll:'Все',fClassic:'Классика',fCrystal:'Кристаллы',fLong:'Длинные и стилеты',more:'Показать все работы',
+k2:'Из мастерской',workH:'Работы, которые <em>невозможно не заметить</em>',fAll:'Все',fClassic:'Классика',fCrystal:'Кристаллы',fLong:'Длинные и\u00a0стилеты',more:'Показать все работы',
 k3:'Ногти на заказ',setH:'Соберите <em>свой сет</em>',setLead:'Длина, форма, дизайн, цвет, эффект — выбираете вы, а на фото сразу виден сет на настоящей руке.<br>Результат можно тут же отправить Виктории в Instagram.',
 sumH:'Ваш сет',send:'Отправить сет Виктории',copy:'Скопировать текст',sendHint:'Совет: сделайте скриншот фото и отправьте его в чат Instagram — описание скопируется автоматически, когда вы нажмёте «Отправить сет Виктории».',
 gLen:'Длина',gForm:'Форма',gFin:'Дизайн',gCol:'Цвет',gFb:'Основа',gFt:'Кончик',gFx:'Эффект',gDz:'Золотые линии',gTn:'Тон кожи на фото',
 cfgFoot:'Если вариант не сочетается с остальными, сет переключится на ближайшее подходящее фото (точка на кнопке значит, что изменятся и другие параметры).<br>Фото — примеры: Виктория сделает ваш сет индивидуально.',
 aboutH:'В профессии с тех времён, <em>когда гель-лака ещё не было</em>',
 aboutQ:'«Меня зовут Виктория, я мастер ногтевого сервиса.<br>В моей профессиональной жизни было немало чемпионатов и соревнований, побед и поражений — всё это сформировало мою любовь к креативу и экспериментам в дизайне ногтей. Сегодня конкурсный этап остался позади, но интерес к креативным работам никуда не исчез. При этом я с удовольствием работаю и в классическом направлении.»',
-f1h:'Опыт',f1:'Более 20 лет в ногтевом сервисе — от акрила и геля до полигеля и 3D-лепки.',f2h:'Победа',f2:'1‑е место на «Molfar Beauty Forum 2019», а также 1‑е место в номинации «Маникюр» (май 2019).',f3h:'Пьедестал',f3:'Многократный призёр региональных и международных конкурсов, а также Чемпионата Украины по моделированию и дизайну ногтей.',f4:'Основательница и преподаватель одноимённой школы-студии в Одессе — сейчас в Цюрихе.',
-coutK:'Конкурсы и фотосессии',coutH:'Кутюр для подиума <em>и для камеры</em>',coutTx:'Головные уборы, маски, очки, ногти как скульптуры: на конкурсах и съёмках родилась любовь Виктории к эксперименту.<br>Любимая номинация — постер, а ещё декорирование предметов и онлайн-конкурсы.',coutTx2:'В Цюрихе она участвует в творческих коллаборациях со стилистами и визажистами.',
-k5:'Для мастеров',trainH:'Обучение и <em>повышение квалификации</em>',trainLead:'«Я с большим удовольствием делюсь своими знаниями и опытом с другими мастерами.» Виктория обучает всему — от базы до сложного моделирования.',
+f1h:'Опыт',f1:'Более 20 лет в ногтевом сервисе — от акрила и геля до полигеля и&nbsp;<span class="nw">3D-лепки.</span>',f2h:'Победа',f2:'1‑е место на «Molfar Beauty Forum 2019», а также 1‑е место в номинации «Маникюр» (май 2019).',f3h:'Пьедестал',f3:'Многократный призёр региональных и международных конкурсов, а также Чемпионата Украины по моделированию и дизайну ногтей.',f4:'Основательница и преподаватель одноимённой школы-студии в Одессе — сейчас в Цюрихе.',
+coutK:'Конкурсы и фотосессии',coutH:'Кутюр для подиума <em>и для камеры</em>',coutTx:'Головные уборы, маски, очки, ногти как скульптуры: на конкурсах и съёмках родилась любовь Виктории к&nbsp;эксперименту.<br>Любимая номинация — постер, а ещё декорирование предметов и&nbsp;<span class="nw">онлайн-конкурсы.</span>',coutTx2:'В Цюрихе она участвует в творческих коллаборациях со стилистами и визажистами.',
+k5:'Для мастеров',trainH:'Обучение и <em>повышение&nbsp;квалификации</em>',trainLead:'«Я с большим удовольствием делюсь своими знаниями и опытом с другими мастерами.» Виктория обучает всему — от базы до сложного моделирования.',
 c1h:'Базовый курс',c1:'Для старта в профессии: основы, шаг за шагом.',c2h:'Повышение квалификации',c2:'Для мастеров: от классических форм до сложного моделирования и креативного дизайна.',ask:'Даты и подробности — в директе Instagram',
 techH:'Техники, которыми она владеет',motto:'«Учу любить свою работу!»',past:'Ещё в Одессе она вела базовые курсы, повышение квалификации, онлайн-курсы и корпоративное обучение для салонов, а также мастер-классы и бесплатный новогодний марафон для мастеров.',ctaTrain:'Спросить об обучении',
 k6:'Запись',zhH:'Цюрих. <em>Достаточно одного сообщения.</em>',bookH:'Запись через директ',bookTx:'Виктория работает в Цюрихе.<br>Запись, вопросы по дизайну и обучению — через Instagram: просто напишите ей в директ, лучше сразу с фото желаемого сета.',ctaWrite:'Написать Виктории',othersH:'Ещё у Виктории',braids:'Волосы',
@@ -1152,7 +1163,7 @@ en:{title:'Vi Bond Style – Viktoria Bondaleeva · Nail Artist Zurich',menu:'Me
  moreN:n=>'Show all '+n+' pieces',less:'Show less',adj:'Adjusted to match an existing photo: ',copied:'Copied — now paste it in the chat.',msgHead:'Hi Viktoria! Here’s the set I’d like (I designed it on your website):',phAlt:'Sample photo of the selected set',carAlt:(i,n)=>'Competition work by Viktoria, '+i+' of '+n,desc:'Vi Bond Style – Viktoria Bondaleeva, nail artist in Zurich. Manicure, nail design and training: from classic nudes to couture stilettos.',vw:'Version',
  tech:['Acrylic & gel sculpting','Polygel','Dual forms','Express extensions (40 min)','Encapsulated (aquarium) design','3D sculpting','Crystals & rhinestones','Chrome','Cat eye','Baby boomer','French','Airbrush','Watercolour','Stained glass'],
  tone:'Tone',tones:['Very light','Light','Medium','Dark','Very dark']},
-ru:{title:'Vi Bond Style – Виктория Бондалеева · маникюр в Цюрихе',menu:'Меню',prev:'Назад',next:'Вперёд',close:'Закрыть',cats:{classic:'Классика',chrome:'Хром',crystal:'Кристаллы',long:'Длинные и стилеты',art:'Арт'},altW:'Дизайн ногтей Vi Bond Style',
+ru:{title:'Vi Bond Style – Виктория Бондалеева · маникюр в Цюрихе',menu:'Меню',prev:'Назад',next:'Вперёд',close:'Закрыть',cats:{classic:'Классика',chrome:'Хром',crystal:'Кристаллы',long:'Длинные и\u00a0стилеты',art:'Арт'},altW:'Дизайн ногтей Vi Bond Style',
  moreN:n=>'Показать все работы ('+n+')',less:'Свернуть',adj:'Подобрали ближайшее сочетание, для которого есть фото: ',phAlt:'Пример фото выбранного сета',carAlt:(i,n)=>'Конкурсная работа Виктории, '+i+' из '+n,desc:'Vi Bond Style — Виктория Бондалеева, мастер маникюра в Цюрихе. Маникюр, дизайн ногтей и обучение: от классического нюда до кутюрных стилетов.',vw:'Вариант оформления',copied:'Скопировано — вставьте в чат.',msgHead:'Здравствуйте, Виктория! Вот сет, который я хочу (собран на сайте):',
  tech:['Моделирование акрилом и гелем','Полигель','Верхние формы','Экспресс-наращивание (40 мин)','Инкрустация и аквариумный дизайн','3D-лепка','Кристаллы и стразы','Хром','Кошачий глаз','Беби-бумер','Френч','Аэрограф','Акварель','Витраж'],
  tone:'Тон',tones:['Очень светлый','Светлый','Средний','Тёмный','Очень тёмный']}
