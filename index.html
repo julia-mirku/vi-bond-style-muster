@@ -862,6 +862,16 @@ footer{border-top-color:rgba(28,26,31,.1)}
 .vw-a[aria-pressed="true"]{background:#1c1a1f;color:#fff}
 </style>
 <script>try{if(!/[?&]v=(dunkel|dark)\b/.test(location.search))document.getElementById('thGrey').media='all';document.documentElement.classList.add('ideas')}catch(e){}</script>
+<style id="jr-arrows-10-12">
+html body .carw{position:relative;padding:0 46px;min-width:0}
+html body .carw>.car{height:100%}
+html body .carw>.jr-arw{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;z-index:2;background:#fff;color:#1c1a1f;border:1px solid rgba(28,26,31,.18)}
+html body .carw>.jr-arw svg{width:18px;height:18px}
+html body .carw>.jr-arw:hover{background:#f4f1f0}
+html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
+@media (min-width:861px){html body .cout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:520px){html body .carw{padding:0 38px;margin:0 -16px}html body .carw>.jr-arw{width:34px;height:34px;margin-top:-17px}html body .carw>#carPrev{left:2px}html body .carw>#carNext{right:2px}}
+</style>
 </head>
 <body>
 
@@ -3767,5 +3777,6 @@ setLang(start);
     if(Math.abs(y-ly)>4)ly=y},{passive:true});
 })();
 </script>
+<script id="jr-arrows-js-10-12">(function(){var c=document.getElementById('car'),p=document.getElementById('carPrev'),n=document.getElementById('carNext');if(!c||!p||!n)return;var w=document.createElement('div');w.className='carw';c.parentNode.insertBefore(w,c);w.appendChild(c);w.appendChild(p);w.appendChild(n);p.classList.add('jr-arw');n.classList.add('jr-arw');var d=c.querySelector('.car-ui div');if(d&&!d.children.length)d.remove()})();</script>
 </body>
 </html>
