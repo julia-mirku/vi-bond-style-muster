@@ -3778,5 +3778,20 @@ setLang(start);
 })();
 </script>
 <script id="jr-arrows-js-10-12">(function(){var c=document.getElementById('car'),p=document.getElementById('carPrev'),n=document.getElementById('carNext');if(!c||!p||!n)return;var w=document.createElement('div');w.className='carw';c.parentNode.insertBefore(w,c);w.appendChild(c);w.appendChild(p);w.appendChild(n);p.classList.add('jr-arw');n.classList.add('jr-arw');var d=c.querySelector('.car-ui div');if(d&&!d.children.length)d.remove()})();</script>
+<style id="fix-16-12">
+/* Studiofoto: so breit wie die Karten daneben */
+@media (max-width:860px){.zh .map.stu-a{min-height:0;width:100%}}
+/* Kopf auf schmalen Telefonen: Menüknopf bleibt im Bild */
+@media (max-width:400px){.top .tools{gap:2px;margin-left:auto;margin-right:-10px}.top .lang button{min-width:30px;padding:0 4px}.top .ig{width:38px;height:38px}}
+@media (max-width:350px){.top .logo span{font-size:18px}.top .lang button{min-width:26px;padding:0 2px}}
+@media (max-width:350px){.zh{grid-template-columns:minmax(0,1fr)}.zh .book h3{font-size:23px}.zh .other{padding:11px 8px;gap:8px}.zh .other span{font-size:15px}}
+@media (max-width:379px){.zh .btn,.look .btn{height:auto;min-height:44px;padding:9px 16px;font-size:12px;letter-spacing:.03em;line-height:1.35}}
+@media (max-width:350px){.tile span{font-size:10px;letter-spacing:0;padding-left:5px;padding-right:5px}}
+/* Senkrechter Name bleibt im Bild */
+@media (min-width:861px) and (max-width:960px){.h-tag{right:-26px}}
+/* Fuss: Instagram auf gleicher Höhe, Knopf im Komplett-Look linksbündig */
+.f-row>a{display:inline-flex;align-items:center}
+@media (max-width:860px){.look-l{justify-content:flex-start}}
+</style>
 </body>
 </html>
