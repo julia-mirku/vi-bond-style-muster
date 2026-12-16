@@ -512,9 +512,15 @@ html.ideas .no-idea{display:none!important}
 /* 2) Strähne aus dem y */
 .hero .wrap{position:relative}
 .strand{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
-.strand path{fill:none;stroke:url(#strandG);stroke-width:2;stroke-linecap:round;stroke-dashoffset:var(--L,0);animation:vbDraw 2.2s .5s cubic-bezier(.3,.6,.2,1) forwards}
+.yg{font:inherit;font-style:inherit}
+.strand{visibility:hidden}
+html.ysw .strand{visibility:visible}
+.strand .yf{fill:url(#yD)}
+.strand #yC{fill:none;stroke:#fff;stroke-width:26;stroke-linecap:butt;stroke-dasharray:1.02 1.02;stroke-dashoffset:1.02}
+html.ysw .strand #yC{animation:vbDraw 2.2s .35s cubic-bezier(.3,.6,.2,1) forwards}
+@media (min-width:1101px){html.ysw .yg{visibility:hidden}}
 @keyframes vbDraw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.strand path{animation:none;stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){html.ysw .strand #yC{animation:none;stroke-dashoffset:0}}
 @media (max-width:1100px){.strand{display:none}}
 /* 3) Vergleichsregler */
 .cmp{position:relative;margin-top:clamp(24px,4vh,44px);aspect-ratio:3/2;max-height:min(640px,calc(var(--vh) - 40px));width:100%;overflow:hidden;border:1px solid transparent;background:linear-gradient(#111,#111) padding-box,var(--metal) border-box;user-select:none}
@@ -796,7 +802,7 @@ body::before{background:#d7d7da url(img/silk_grey.webp) center/cover no-repeat}
 .past{color:#2f2c33}
 .tile{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.25)),#cfcfd3}
 .car-th button[aria-pressed="true"]{outline-color:#1c1a1f}
-.strand path{stroke:#6d7079}
+.strand .yf{fill:url(#yG)}
 .nail{box-shadow:0 24px 50px -26px rgba(20,20,30,.5),0 0 0 1px rgba(28,26,31,.3)}
 .bt .cap rect:first-child{fill:#1c1a1f;stroke:rgba(0,0,0,.2)}
 .bt .neck{fill:rgba(28,26,31,.35)}
@@ -907,9 +913,13 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
   <div class="wrap">
     <div class="h-title">
       <p class="h-eyebrow" data-t="eyebrow">Nail Artist · Zürich</p>
-      <h1><span>Vi Bond</span><span class="l2 chrome">Style</span></h1>
+      <h1 aria-label="Vi Bond Style"><span>Vi Bond</span><span class="l2 chrome">St<i class="yg">y</i>le</span></h1>
       
-      <svg class="strand idea" aria-hidden="true"><defs><linearGradient id="strandG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d8088"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".55" stop-color="#9b9ea6"/><stop offset=".8" stop-color="#f1f2f5"/><stop offset="1" stop-color="#8a8d95"/></linearGradient></defs><path id="strandP" d=""/></svg>
+      <svg class="strand idea" aria-hidden="true"><defs>
+        <linearGradient id="yD" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop offset="0" stop-color="#7d8088"/><stop offset=".18" stop-color="#ffffff"/><stop offset=".34" stop-color="#9b9ea6"/><stop offset=".5" stop-color="#f1f2f5"/><stop offset=".68" stop-color="#6f727a"/><stop offset=".84" stop-color="#e9eaee"/><stop offset="1" stop-color="#a9acb3"/></linearGradient>
+        <linearGradient id="yG" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#232328"/><stop offset=".16" stop-color="#232328"/><stop offset=".34" stop-color="#70737c"/><stop offset=".46" stop-color="#3d3e46"/><stop offset=".66" stop-color="#858892"/><stop offset="1" stop-color="#5d6069"/></linearGradient>
+        <mask id="yM" maskUnits="userSpaceOnUse" x="-200" y="-200" width="3000" height="2000"><path id="yC" d="" pathLength="1"/></mask></defs>
+        <g class="yf"><path id="yB" d=""/><path id="strandP" d="" mask="url(#yM)"/></g></svg>
     </div>
     <div class="h-pics">
       <div class="nail idea" aria-hidden="true"><img class="n1" src="img/idea_nail_chrome.webp" alt="" width="600" height="894"><img class="n2" src="img/idea_nail_bordeaux.webp" alt="" width="600" height="894"></div>
@@ -3738,10 +3748,30 @@ const cmp=$('#cmp');if(cmp){const r=cmp.querySelector('input');const up=()=>cmp.
 const hw=$('.hero .wrap'),sp=$('#strandP'),sv=$('.strand');
 function placeNail(){const n=$('.nail'),p1=$('.h-pic1'),ps=$('.h-pics');if(!n||!p1||!ps)return;const a=p1.getBoundingClientRect(),b=ps.getBoundingClientRect(),w=n.offsetWidth;n.style.left=Math.max(0,a.left-b.left-w+Math.round(w*.42)).toFixed(0)+'px';n.style.top=Math.round(a.top-b.top+a.height*.07)+'px'}
 addEventListener('resize',placeNail,{passive:true});placeNail();setTimeout(placeNail,300);if(document.fonts)document.fonts.ready.then(placeNail);
-function strand(){placeNail();if(!sp||innerWidth<=1100||!document.documentElement.classList.contains('ideas'))return;const w=$('.h-title').getBoundingClientRect(),l=$('h1 .l2').getBoundingClientRect(),n=$('.nail').getBoundingClientRect();
-  const x0=l.left-w.left+l.width*.5,y0=l.bottom-w.top-l.height*.2,x1=n.left-w.left-2,y1=n.top-w.top+n.height*.72;
-  sp.setAttribute('d','M'+x0.toFixed(1)+' '+y0.toFixed(1)+' C'+(x0-30).toFixed(1)+' '+(y0+70).toFixed(1)+' '+(x1-160).toFixed(1)+' '+(y1+40).toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1));
-  const L=sp.getTotalLength();sp.style.strokeDasharray=L;sp.style.setProperty('--L',L)}
+/* Schwung aus dem "y": der Buchstabe (Umriss aus Cormorant Garamond Italic, ohne Tropfen) und die Linie teilen Strichbreite, Richtung und Verlauf */
+const YB='M164.6 -145.8Q187 -119 208.5 -88.5Q248 -33 283.5 26.5Q319 86 346.5 145Q374 204 390 254.5Q406 305 406 341Q406 366 397.5 381Q389 396 368 396Q352 396 342 387Q332 378 332 363Q332 354 337 339.5Q342 325 348 306.5Q354 288 356 264Q358 240 351 211Q344 183 323.5 139Q303 95 274 45Q254 11 233 -23Q237 58 230 131Q223 208 206 267.5Q189 327 162 361Q135 395 100 395Q72 395 49 375Q26 355 7 317Q6 313 11.5 311.5Q17 310 19 314Q29 335 42.5 343Q56 351 69 351Q127 351 158 230Q187 113 182 -96Q167 -118 152 -136Z';
+function strand(){placeNail();const de=document.documentElement,yg=$('.yg');if(!sp||!yg||innerWidth<=1100||!de.classList.contains('ideas'))return;
+  if(document.fonts&&!document.fonts.check('italic 400 100px "Cormorant Garamond"','y'))return;
+  const w=$('.h-title').getBoundingClientRect(),l=$('h1 .l2').getBoundingClientRect(),g=yg.getBoundingClientRect(),n=$('.nail').getBoundingClientRect(),
+    u=(g.width-(parseFloat(getComputedStyle(yg).letterSpacing)||0))/442.6,ox=g.left-w.left,oy=g.top-w.top+g.height*.763,
+    X=v=>ox+v*u,Y=v=>oy-v*u,x1=n.left-w.left-3,y1=n.top-w.top+n.height*.72;
+  $('#yB').setAttribute('d',YB.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,a,b)=>X(+a).toFixed(2)+' '+Y(+b).toFixed(2)));
+  const bx=X(166),by=Y(-366),dx=x1-bx,S=[
+    [[X(177),Y(-117)],[X(171),Y(-125)],[X(165),Y(-133)],[X(158.3),Y(-141)]],
+    [[X(158.3),Y(-141)],[X(113),Y(-196)],[X(72),Y(-245)],[X(72),Y(-298)]],
+    [[X(72),Y(-298)],[X(72),Y(-343)],[X(108),Y(-366)],[bx,by]],
+    [[bx,by],[bx+dx*.42,by],[x1-dx*.36,y1+dx*.14],[x1,y1]]];
+  const P=[];S.forEach((c,k)=>{const N=[4,28,24,110][k];for(let i=k?1:0;i<=N;i++){const t=i/N,q=1-t,f=j=>q*q*q*c[0][j]+3*q*q*t*c[1][j]+3*q*t*t*c[2][j]+t*t*t*c[3][j],d=j=>3*q*q*(c[1][j]-c[0][j])+6*q*t*(c[2][j]-c[1][j])+3*t*t*(c[3][j]-c[2][j]);const a=d(0),b=d(1),h=Math.hypot(a,b)||1;P.push([f(0),f(1),-b/h,a/h])}});
+  let L=[0];for(let i=1;i<P.length;i++)L[i]=L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+  const T=L[L.length-1],ss=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},a=L[4],b=L[56];
+  const W=s=>{const k=(s-b*.55)/(T-b*.55);return u*(7.9+7*ss((s-a)/(b-a))*(1-ss(k*1.15)))*(k<=0?1:1-Math.pow(k,1.7)*.96)};
+  const A=[],B=[];P.forEach((p,i)=>{const h=W(L[i]);A.push((p[0]+p[2]*h).toFixed(2)+' '+(p[1]+p[3]*h).toFixed(2));B.unshift((p[0]-p[2]*h).toFixed(2)+' '+(p[1]-p[3]*h).toFixed(2))});
+  sp.setAttribute('d','M'+A.join('L')+'L'+B.join('L')+'Z');
+  $('#yC').setAttribute('d','M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'));
+  const G=(id,o)=>{const e=$(id);for(const k in o)e.setAttribute(k,o[k].toFixed(2))},sa=Math.sin(100*Math.PI/180),ca=Math.cos(100*Math.PI/180),gl=(l.width*sa+l.height*Math.abs(ca))/2,cx=l.left-w.left+l.width/2,cy=l.top-w.top+l.height/2;
+  G('#yD',{x1:cx-sa*gl,y1:cy+ca*gl,x2:cx+sa*gl,y2:cy-ca*gl});G('#yG',{x1:X(72),y1:by,x2:x1,y2:by});
+  de.classList.add('ysw')}
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(strand));['.hero .wrap','.h-title','.h-pics','h1 .l2'].forEach(q=>{const e=$(q);if(e)ro.observe(e)})}
 addEventListener('resize',strand,{passive:true});if(document.fonts)document.fonts.ready.then(strand);setTimeout(strand,600);
 const nail=$('.nail');
 if(nail&&!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
