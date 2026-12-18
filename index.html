@@ -42,7 +42,7 @@ h2 em{font-style:italic}
 .btn-ghost{border:1px solid rgba(240,234,231,.28);color:var(--tx)}
 .btn-ghost:hover{border-color:var(--si);background:rgba(255,255,255,.04)}
 .btn svg{width:18px;height:18px;flex:none}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
@@ -149,7 +149,7 @@ h1 .l2{font-style:italic;padding-left:.42em}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(20,17,22,.97);display:grid;grid-template-rows:auto 1fr auto;opacity:0;pointer-events:none;transition:opacity .3s}
-.lb.open{opacity:1;pointer-events:auto}
+.lb.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .3s}.lb:not(.open){visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .lb-top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--mu);font-size:14px}
 .lb-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 70px}
 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;transition:opacity .25s}
@@ -352,7 +352,7 @@ h1{font-size:clamp(54px,min(8.2vw,15vh),132px);margin-top:14px}
 .fact p{font-size:13px}
 .cout{margin-top:clamp(32px,5vh,56px);grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
 .car{height:min(520px,calc(var(--vh) - 60px))}
-.car-track img{aspect-ratio:auto;height:100%}
+.car-track img{aspect-ratio:auto 4/5;height:100%}
 .cout-t{padding:clamp(20px,2.6vw,36px);gap:12px}
 .cout-t h3{font-size:clamp(26px,2.6vw,38px)}
 /* training */
@@ -533,7 +533,7 @@ html.ysw .strand #yC{animation:vbDraw 2.2s .35s cubic-bezier(.3,.6,.2,1) forward
 .cmp-l,.cmp-r{position:absolute;bottom:16px;font:italic 400 clamp(24px,2.6vw,38px)/1 var(--serif);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5);pointer-events:none}
 .cmp-l{left:20px}.cmp-r{right:20px}
 .cmp-ki{position:absolute;top:10px;right:12px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75);pointer-events:none}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}@media (pointer:coarse){.cmp input{pointer-events:none}.cmp{touch-action:pan-y}}
 .cmp input:focus-visible+*{outline:none}
 .cmp:focus-within{outline:2px solid var(--si);outline-offset:3px}
 html.ideas .path figure{display:none}
@@ -962,7 +962,7 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
         <div class="pb">
           <p data-t="classicTx">Nude, Babyboomer, French und saubere Formen – Maniküre, die jeden Tag mitmacht und trotzdem perfekt sitzt.</p>
           <div class="chips"><span class="chip" data-t="chNude">Nude</span><span class="chip" data-t="chBb">Babyboomer</span><span class="chip" data-t="chFr">French</span><span class="chip" data-t="chPedi">Pediküre</span><span class="chip" data-t="chipExpress">Express-Verlängerung</span></div>
-          <blockquote data-t="expressQ">«Verlängerung in 40 Minuten.» – «Und wann fällt sie ab?» – «Erst, wenn ich sie selbst entferne.»</blockquote>
+          <blockquote data-t="expressQ">«Verlängerung in 40 Minuten.» – «Und wann fällt sie ab?» – «Erst wenn ich sie selbst entferne.»</blockquote>
         </div>
       </article>
       <article class="path reveal">
@@ -1021,7 +1021,7 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
         <div class="grp" id="grp-fx"><h4><span data-t="gFx">Effekt</span></h4><div class="seg" id="seg-fx"></div></div>
         <div class="grp" id="grp-dz"><h4><span data-t="gDz">Gold-Linien</span></h4><div class="seg" id="seg-dz"></div></div>
         <div class="grp" id="grp-tn" hidden><h4><span data-t="gTn">Hautton auf dem Foto</span><i id="tnName"></i></h4><div class="sw" id="seg-tn"></div></div>
-        <p class="c-foot" data-t="cfgFoot">Passt eine Auswahl nicht dazu, springt die Ansicht zum ähnlichsten Foto.<br>Ein Punkt an einer Option bedeutet: Andere Einstellungen werden dabei angepasst.<br>Die Fotos sind Beispiele – Viktoria gestaltet Ihr Set individuell.</p>
+        <p class="c-foot" data-t="cfgFoot">Passt eine Auswahl nicht zu den übrigen, springt die Ansicht zum ähnlichsten Foto.<br>Ein Punkt an einer Option bedeutet: Andere Einstellungen werden dabei angepasst.<br>Die Fotos sind Beispiele – Viktoria gestaltet Ihr Set individuell.</p>
       </div>
         <div class="sum">
           <h3 data-t="sumH">Ihr Set</h3>
@@ -1031,7 +1031,7 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
             <a class="btn btn-red" id="sendBtn" href="https://ig.me/m/vi_bond_style" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-t="send">Dieses Set an Viktoria senden</span></a>
             <button class="btn btn-ghost" id="copyBtn" data-t="copy">Text kopieren</button>
           </div>
-          <p class="hint" id="sendHint" data-t="sendHint">Tipp: Machen Sie einen Screenshot vom Foto und schicken Sie ihn im Instagram-Chat mit – die Beschreibung wird beim Klick automatisch kopiert.</p>
+          <p class="hint" id="sendHint" data-t="sendHint">Tipp: Machen Sie einen Screenshot vom Foto und schicken Sie ihn im Instagram-Chat mit – die Beschreibung wird beim Klick auf «Dieses Set an Viktoria senden» automatisch kopiert.</p>
         </div>
     </div>
   </div>
@@ -1082,7 +1082,7 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
     <div class="train">
       <div class="reveal">
         <h2 data-t="trainH">Schulung &amp; <em>Weiterbildung</em></h2>
-        <p class="lead" data-t="trainLead">«Ich teile mein Wissen und meine Erfahrung sehr gern mit anderen Profis.» Viktoria unterrichtet von den Grundlagen bis zur komplexen Modellage.</p>
+        <p class="lead" data-t="trainLead">«Ich teile mein Wissen und meine Erfahrung sehr gern mit anderen Profis.»<br>Viktoria unterrichtet alles, von den Grundlagen bis zur komplexen Modellage.</p>
         <div class="courses">
           <div class="course"><h3 data-t="c1h">Basiskurs</h3><p data-t="c1">Für den Einstieg in den Beruf: die Grundlagen, Schritt für Schritt.</p><small data-t="ask">Termine und Details per Direktnachricht auf Instagram</small></div>
           <div class="course"><h3 data-t="c2h">Weiterbildung</h3><p data-t="c2">Für Profis: von klassischen Formen bis zu komplexer Modellage und kreativem Design.</p><small data-t="ask">Termine und Details per Direktnachricht auf Instagram</small></div>
@@ -1091,7 +1091,7 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
           <div class="chips" id="techChips"></div>
         </div>
         <p class="motto"><span data-t="motto">«Ich lehre, die eigene Arbeit zu lieben.»</span></p>
-        <p class="past" data-t="past">Schon in Odessa leitete sie Basiskurse, Weiterbildungen, Online-Kurse und Firmenschulungen für Salons, dazu Masterclasses und einen kostenlosen Neujahrs-Marathon für Nagelprofis.</p>
+        <p class="past" data-t="past">Schon in Odessa leitete sie Basiskurse, Weiterbildungen, Online-Kurse und Firmenschulungen für Salons, dazu Masterclasses.<br>Einen kostenlosen Neujahrsmarathon für Nagelprofis führte sie mit Kolleginnen durch.</p>
         <div class="h-btns"><a class="btn btn-red" href="https://ig.me/m/vi_bond_style" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-t="ctaTrain">Schulung anfragen</span></a></div>
       </div>
       <div class="train-pic reveal"><img src="img/vb_016.webp" width="640" height="1136" loading="lazy" alt="Modellierte transparente Stiletto-Nägel mit 3D-Blüten" data-ta="alt:altTrain"></div>
@@ -1172,18 +1172,18 @@ gLen:'Length',gForm:'Shape',gFin:'Design',gCol:'Colour',gFb:'Base',gFt:'Tip',gFx
 cfgFoot:'If a choice doesn’t go with the rest, the set switches to the closest matching photo (a dot means other options will change too).<br>The photos are examples — Viktoria will create your set just for you.',
 aboutH:'In the craft since <em>before gel polish</em> existed',
 aboutQ:'‘My name is Viktoria and I’m a nail artist.<br>My professional life has seen plenty of championships and competitions, wins and losses — and that shaped my love of creativity and experimenting in nail design. The competition years are behind me now, but my passion for creative work hasn’t gone anywhere. And I enjoy classic work just as much.’',
-f1h:'Experience',f1:'Over 20 years in nail artistry — from acrylic and gel to polygel and 3D sculpting.',f2h:'Winner',f2:'1st place at the ‘Molfar Beauty Forum 2019’, plus 1st place in the Manicure category (May 2019).',f3h:'Podium',f3:'Multiple prize-winner at regional and international competitions and at the Ukrainian Championship in nail modelling and design.',f4:'Founder and trainer of the training studio of the same name in Odesa.<br>Today she works in Zurich.',
+f1h:'Experience',f1:'Over 20 years in nail artistry — from acrylic and gel to polygel and 3D sculpting.',f2h:'Winner',f2:'1st place at the ‘Molfar Beauty Forum 2019’, plus 1st place in the Manicure category (May 2019).',f3h:'Podium',f3:'Multiple prize-winner at regional and international competitions and at the Ukrainian Championship in nail sculpting and design.',f4:'Founder and trainer of the training studio of the same name in Odesa.<br>Today she works in Zurich.',
 coutK:'Competitions &amp; photo shoots',coutH:'Couture for the stage <em>and the camera</em>',coutTx:'Headpieces, masks, glasses, nails like sculptures: competitions and shoots are where Viktoria’s love of experimenting began.<br>Her favourite category was nail-art posters, followed by object decoration and online contests.',coutTx2:'In Zurich she now works on creative collaborations with stylists and make-up artists.',
-k5:'For nail professionals',trainH:'Training &amp; <em>advanced courses</em>',trainLead:'‘I really enjoy sharing my knowledge and experience with other professionals.’ Viktoria teaches everything from the basics to complex modelling.',
-c1h:'Basic course',c1:'For those starting out in the profession: the fundamentals, step by step.',c2h:'Advanced training',c2:'For professionals: from classic shapes to complex modelling and creative design.',ask:'Dates and details via Instagram DM',
-techH:'Techniques from her repertoire',motto:'‘I teach people to love their work.’',past:'Back in Odesa she ran basic courses, advanced training, online courses and in-house training for salons, as well as masterclasses and a free New Year marathon for nail professionals.',ctaTrain:'Ask about training',
+k5:'For nail professionals',trainH:'Training &amp; <em>advanced courses</em>',trainLead:'‘I really enjoy sharing my knowledge and experience with other professionals.’<br>Viktoria teaches everything from the basics to complex sculpting.',
+c1h:'Basic course',c1:'For those starting out in the profession: the fundamentals, step by step.',c2h:'Advanced training',c2:'For professionals: from classic shapes to complex sculpting and creative design.',ask:'Dates and details via Instagram DM',
+techH:'Techniques from her repertoire',motto:'‘I teach people to love their work.’',past:'Back in Odesa she ran basic courses, advanced training, online courses and in-house training for salons, as well as masterclasses.<br>She also co-hosted a free New Year marathon for nail professionals.',ctaTrain:'Ask about training',
 k6:'Booking',zhH:'<em>One message is enough.</em>',bookH:'Appointments by direct message',bookTx:'Viktoria works in Zurich.<br>Appointments, design questions and training enquiries all go through Instagram — just send her a direct message, ideally with a photo of the set you have in mind.',ctaWrite:'Message Viktoria',othersH:'More from Viktoria',braids:'Braids',
 fLine:'Viktoria Bondaleeva · Nail Artist · Zurich',credit:'Website by <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <span class="nw">for preview only</span> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Visit our website</a>',
 altHero:'Silver chrome stiletto nails in front of a face — work by Vi Bond Style',altHero2:'Red and black stiletto nails with silver jewellery',altClassic:'Classic baby boomer nails in almond shape',altCreative:'Black stiletto nails with chrome elements',altVik:'Viktoria Bondaleeva in Zurich',altTrain:'Sculpted clear stiletto nails with 3D flowers'},
 ru:{mapGo:'Открыть в Google Maps',mapAria:'Открыть Цюрих в Google Maps',vikCap:'Виктория Бондалеева · Цюрих',chNude:'Нюд',chBb:'Беби-бумер',chFr:'Френч',chChrome:'Хром',chSt:'Стилеты',fArt:'Арт',mapCity:'Цюрих',city:'Цюрих',altCmp:'Одна и та же рука: слева классический нюд, справа креативный хром (визуал ИИ)',cmpAria:'Классика – Креатив',ki:'Визуал ИИ',lookH:'Образ целиком: <em>ногти, волосы, фейс-арт</em>',lookTx:'Для съёмок и особых случаев Виктория делает ещё и косы, и фейс-арт.<br>Напишите ей в директ и спросите про образ целиком.',gift:'Ищете подарок? Спросите у Виктории про подарочный&nbsp;сертификат.',lookBtn:'Спросить про образ целиком',name:'Виктория Бондалеева',citeName:'— Виктория Бондалеева',mapLake:'Цюрихское озеро',mapLimmat:'Лиммат',mapSihl:'Зиль',ariaNav:'Навигация',ariaFilter:'Фильтр',ariaGallery:'Галерея',st2h:'1‑е',chPedi:'Педикюр',faceArt:'Фейс-арт',nav1:'Работы',nav2:'Собрать сет',nav3:'О Виктории',nav4:'Обучение',nav5:'Запись',
 eyebrow:'Мастер маникюра · Цюрих',vwL:'Выберите вариант',vwD:'Тёмная',vwG:'Серая',vwI:'Идеи',vwOn:'Вкл',vwOff:'Выкл',heroKi:'Атмосферное фото (ИИ)',st1:'лет в <span class="nws">ногтевом сервисе</span>',st2:'место · Molfar Beauty Forum 2019',st3h:'Курсы',st3:'для мастеров: база и <span class="nwd">повышение квалификации</span>',
 heroSub:'Маникюр, дизайн ногтей и обучение в Цюрихе — от классического нюда до кутюрных стилетов.',ctaBook:'Записаться через Instagram',ctaSet:'Собрать свой сет',
-k1:'Что вам ближе?',pathsH:'Классика — или <span class="nw">что-нибудь</span> <em>поинтереснее?</em>',both:'«Я люблю и то, и другое».',
+k1:'Что вам ближе?',pathsH:'Классика — или <span class="nw">что-нибудь</span> <em>поинтереснее?</em>',both:'«Я люблю и то и другое».',
 classic:'Классика',classicTx:'Нюд, беби-бумер, френч и чистая форма — маникюр, который держится в любой ситуации и всегда выглядит безупречно.',chipExpress:'Экспресс-наращивание',
 expressQ:'«Наращивание за 40 минут. — Когда отвалится? — Когда сама сниму 😌»',
 creative:'Креатив',creativeTx:'Хром, кристаллы, 3D-лепка и длинные стилеты — ногти, которые говорят за вас: для съёмки или на каждый день.',chipCrystals:'Кристаллы',chip3d:'3D-лепка',longQ:'«Для любителей длинных ногтей».',
@@ -1195,10 +1195,10 @@ cfgFoot:'Если вариант не сочетается с остальным
 aboutH:'В профессии <span class="nw">с тех времён,</span> <em>когда <span class="nw">гель-лака</span> ещё не было</em>',
 aboutQ:'«Меня зовут Виктория, я мастер ногтевого сервиса.<br>В моей профессиональной жизни было немало чемпионатов и соревнований, побед и поражений — всё это сформировало мою любовь к креативу и экспериментам в дизайне ногтей. Сегодня конкурсный этап остался позади, но интерес к креативным работам никуда не исчез. При этом я с удовольствием работаю и в классическом направлении».',
 f1h:'Опыт',f1:'Более 20 лет в ногтевом сервисе — от акрила и геля до полигеля и&nbsp;<span class="nw">3D-лепки.</span>',f2h:'Победа',f2:'1‑е место на «Molfar Beauty Forum 2019», а также 1‑е место в номинации «Маникюр» (май 2019).',f3h:'Пьедестал',f3:'Многократный призёр региональных и международных конкурсов, а также Чемпионата Украины по моделированию и дизайну ногтей.',f4:'Основательница и преподаватель одноимённой школы-студии в Одессе.<br>Сейчас работает в Цюрихе.',
-coutK:'Конкурсы и фотосессии',coutH:'Кутюр для подиума <em>и для камеры</em>',coutTx:'Головные уборы, маски, очки, ногти как скульптуры: на конкурсах и съёмках родилась любовь Виктории к&nbsp;эксперименту.<br>Любимая номинация — постер, а ещё декорирование предметов и&nbsp;<span class="nw">онлайн-конкурсы.</span>',coutTx2:'В Цюрихе она участвует в творческих коллаборациях со стилистами и визажистами.',
-k5:'Для мастеров',trainH:'Обучение и <em>повышение&nbsp;квалификации</em>',trainLead:'«Я с большим удовольствием делюсь своими знаниями и опытом с другими мастерами». Виктория обучает всему — от базы до сложного моделирования.',
+coutK:'Конкурсы и фотосессии',coutH:'Кутюр для подиума <em>и для камеры</em>',coutTx:'Головные уборы, маски, очки, ногти как скульптуры: на конкурсах и съёмках родилась любовь Виктории к&nbsp;эксперименту.<br>Любимой номинацией был постер, ещё были декорирование предметов и&nbsp;<span class="nw">онлайн-конкурсы.</span>',coutTx2:'В Цюрихе она участвует в творческих коллаборациях со стилистами и визажистами.',
+k5:'Для мастеров',trainH:'Обучение и <em>повышение&nbsp;квалификации</em>',trainLead:'«Я с большим удовольствием делюсь своими знаниями и опытом с другими мастерами».<br>Виктория обучает всему — от базы до сложного моделирования.',
 c1h:'Базовый курс',c1:'Для старта в профессии: основы, шаг за шагом.',c2h:'Повышение квалификации',c2:'Для мастеров: от классических форм до сложного моделирования и креативного дизайна.',ask:'Даты и подробности — в директе Instagram',
-techH:'Техники, которыми она владеет',motto:'«Учу любить свою работу!»',past:'Ещё в Одессе она вела базовые курсы, повышение квалификации, онлайн-курсы и корпоративное обучение для салонов, а также мастер-классы и бесплатный новогодний марафон для мастеров.',ctaTrain:'Спросить об обучении',
+techH:'Техники, которыми она владеет',motto:'«Учу любить свою работу!»',past:'Ещё в Одессе она вела базовые курсы, повышение квалификации, онлайн-курсы и корпоративное обучение для салонов, а также мастер-классы.<br>Бесплатный новогодний марафон для мастеров проводила вместе с коллегами.',ctaTrain:'Спросить об обучении',
 k6:'Запись',zhH:'<em>Достаточно одного сообщения.</em>',bookH:'Запись через директ',bookTx:'Виктория работает в Цюрихе.<br>Запись, вопросы по дизайну и обучению — через Instagram: просто напишите ей в директ, лучше сразу с фото желаемого сета.',ctaWrite:'Написать Виктории',othersH:'Ещё у Виктории',braids:'Косы и плетение',
 fLine:'Виктория Бондалеева · мастер маникюра · Цюрих',credit:'Сайт сделали <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <span class="nw">только для просмотра</span> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Посетите наш сайт</a>',
 altHero:'Серебряные ногти-стилеты с хромом у лица — работа Vi Bond Style',altHero2:'Красные и чёрные ногти-стилеты с серебряными украшениями',altClassic:'Классический беби-бумер, миндальная форма',altCreative:'Чёрные ногти-стилеты с хромом',altVik:'Виктория Бондалеева в Цюрихе',altTrain:'Прозрачные ногти-стилеты с объёмными цветами'}
@@ -1206,7 +1206,7 @@ altHero:'Серебряные ногти-стилеты с хромом у ли�
 const UI={
 de:{title:'Vi Bond Style – Viktoria Bondaleeva · Nail Artist Zürich',menu:'Menü',prev:'Zurück',next:'Weiter',close:'Schliessen',cats:{classic:'Klassik',chrome:'Chrome',crystal:'Kristalle',long:'Lang & Stiletto',art:'Nail Art'},altW:'Nageldesign von Vi Bond Style',
  moreN:n=>'Alle '+n+' Arbeiten zeigen',less:'Weniger zeigen',adj:'Angepasst an ein vorhandenes Foto: ',copied:'Kopiert – jetzt im Chat einfügen.',msgHead:'Hallo Viktoria! Hier ist mein Wunsch-Set, zusammengestellt auf Ihrer Website:',phAlt:'Beispielfoto des gewählten Sets',carAlt:(i,n)=>'Couture-Arbeit von Viktoria, '+i+' von '+n,desc:'Vi Bond Style – Viktoria Bondaleeva, Nail Artist in Zürich. Maniküre, Nageldesign und Schulungen: vom klassischen Nude bis zu Couture-Stilettos.',vw:'Variante',
- tech:['Acryl- & Gel-Modellage','Polygel','Oberformen','Express-Verlängerung (40 Min.)','Inlay- & Aquarium-Design','3D-Modellage','Kristalle & Strass','Chrome','Cat Eye','Babyboomer','French','Airbrush','Aquarell','Glasmalerei-Effekt'],
+ tech:['Acryl- & Gel-Modellage','Polygel','Oberformen','Express-Verlängerung (40 Min.)','Aquarium-Design','3D-Modellage','Kristalle & Strass','Chrome','Cat Eye','Babyboomer','French','Airbrush','Aquarell','Glasmalerei-Effekt'],
  tone:'Ton',tones:['Sehr hell','Hell','Mittel','Dunkel','Sehr dunkel']},
 en:{title:'Vi Bond Style – Viktoria Bondaleeva · Nail Artist Zurich',menu:'Menu',prev:'Previous',next:'Next',close:'Close',cats:{classic:'Classic',chrome:'Chrome',crystal:'Crystals',long:'Long & stiletto',art:'Nail art'},altW:'Nail design by Vi Bond Style',
  moreN:n=>'Show all '+n+' pieces',less:'Show less',adj:'Adjusted to match an existing photo: ',copied:'Copied — now paste it in the chat.',msgHead:'Hi Viktoria! Here’s the set I’d like (I designed it on your website):',phAlt:'Sample photo of the selected set',carAlt:(i,n)=>'Couture work by Viktoria, '+i+' of '+n,desc:'Vi Bond Style – Viktoria Bondaleeva, nail artist in Zurich. Manicure, nail design and training: from classic nudes to couture stilettos.',vw:'Version',
@@ -1214,7 +1214,7 @@ en:{title:'Vi Bond Style – Viktoria Bondaleeva · Nail Artist Zurich',menu:'Me
  tone:'Tone',tones:['Very light','Light','Medium','Dark','Very dark']},
 ru:{title:'Vi Bond Style – Виктория Бондалеева · маникюр в Цюрихе',menu:'Меню',prev:'Назад',next:'Вперёд',close:'Закрыть',cats:{classic:'Классика',chrome:'Хром',crystal:'Кристаллы',long:'Длинные и\u00a0стилеты',art:'Арт'},altW:'Дизайн ногтей Vi Bond Style',
  moreN:n=>'Показать все работы ('+n+')',less:'Свернуть',adj:'Подобрали ближайшее сочетание, для которого есть фото: ',phAlt:'Пример фото выбранного сета',carAlt:(i,n)=>'Креативная работа Виктории, '+i+' из '+n,desc:'Vi Bond Style — Виктория Бондалеева, мастер маникюра в Цюрихе. Маникюр, дизайн ногтей и обучение: от классического нюда до кутюрных стилетов.',vw:'Вариант оформления',copied:'Скопировано — вставьте в чат.',msgHead:'Здравствуйте, Виктория! Вот сет, который я хочу (собран на сайте):',
- tech:['Моделирование акрилом и гелем','Полигель','Верхние формы','Экспресс-наращивание (40 мин)','Инкрустация и аквариумный дизайн','3D-лепка','Кристаллы и стразы','Хром','Кошачий глаз','Беби-бумер','Френч','Аэрография','Акварель','Витраж'],
+ tech:['Моделирование акрилом и гелем','Полигель','Верхние формы','Экспресс-наращивание (40 мин)','Внутренний (аквариумный) дизайн','3D-лепка','Кристаллы и стразы','Хром','Кошачий глаз','Беби-бумер','Френч','Аэрография','Акварель','Витраж'],
  tone:'Тон',tones:['Очень светлый','Светлый','Средний','Тёмный','Очень тёмный']}
 };
 /* configurator labels */
@@ -1223,13 +1223,13 @@ de:{len:{natur:'Kurz & natürlich',kurz:'Kurz',medium:'Medium',lang:'Lang',xl:'E
  col:{nude:'Nude',rosa:'Rosa',babyrosa:'Babyrosa',mauve:'Mauve',flieder:'Flieder',rot:'Rot',bordeaux:'Bordeaux',aqua:'Aqua',schwarz:'Schwarz'},fb:{nude:'Nude',milky:'Milky',rosa:'Rosa'},ft:{weiss:'Weiss',rot:'Rot',schwarz:'Schwarz'},
  fx:{none:'Ohne',chrome:'Chrome',cat:'Cat Eye',glitzer:'Glitzer'},dz:{none:'Ohne',geo:'Mit'},natural:'Natur, ohne Farbe',
  ax:{len:'Länge',form:'Form',fin:'Design',col:'Farbe',fb:'Basis',ft:'Spitze',fx:'Effekt',dz:'Gold-Linien',tn:'Hautton'}},
-en:{len:{natur:'Short natural',kurz:'Short',medium:'Medium',lang:'Long',xl:'Extra long'},form:{mandel:'Almond',eckig:'Square'},fin:{farbe:'Solid colour',milky:'Milky',french:'French',ombre:'Baby boomer'},
+en:{len:{natur:'Short & natural',kurz:'Short',medium:'Medium',lang:'Long',xl:'Extra long'},form:{mandel:'Almond',eckig:'Square'},fin:{farbe:'Solid colour',milky:'Milky',french:'French',ombre:'Baby boomer'},
  col:{nude:'Nude',rosa:'Pink',babyrosa:'Baby pink',mauve:'Mauve',flieder:'Lilac',rot:'Red',bordeaux:'Burgundy',aqua:'Aqua',schwarz:'Black'},fb:{nude:'Nude',milky:'Milky',rosa:'Pink'},ft:{weiss:'White',rot:'Red',schwarz:'Black'},
- fx:{none:'None',chrome:'Chrome',cat:'Cat eye',glitzer:'Glitter'},dz:{none:'None',geo:'With'},natural:'Natural, no colour',
+ fx:{none:'None',chrome:'Chrome',cat:'Cat eye',glitzer:'Glitter'},dz:{none:'No',geo:'Yes'},natural:'Natural, no colour',
  ax:{len:'Length',form:'Shape',fin:'Design',col:'Colour',fb:'Base',ft:'Tip',fx:'Effect',dz:'Gold lines',tn:'Skin tone'}},
-ru:{len:{natur:'Короткие натуральные',kurz:'Короткие',medium:'Средние',lang:'Длинные',xl:'Очень длинные'},form:{mandel:'Миндаль',eckig:'Квадрат'},fin:{farbe:'Однотонный',milky:'Молочный',french:'Френч',ombre:'Беби-бумер'},
- col:{nude:'Нюд',rosa:'Розовый',babyrosa:'Нежно-розовый',mauve:'Пыльная роза',flieder:'Сиреневый',rot:'Красный',bordeaux:'Бордо',aqua:'Мятный',schwarz:'Чёрный'},fb:{nude:'Нюд',milky:'Молочный',rosa:'Розовый'},ft:{weiss:'Белый',rot:'Красный',schwarz:'Чёрный'},
- fx:{none:'Без',chrome:'Хром',cat:'Кошачий глаз',glitzer:'Глиттер'},dz:{none:'Без',geo:'Есть'},natural:'Натуральные, без цвета',
+ru:{len:{natur:'Короткая натуральная',kurz:'Короткая',medium:'Средняя',lang:'Длинная',xl:'Очень длинная'},form:{mandel:'Миндаль',eckig:'Квадрат'},fin:{farbe:'Однотонный',milky:'Молочный',french:'Френч',ombre:'Беби-бумер'},
+ col:{nude:'Нюд',rosa:'Розовый',babyrosa:'Нежно-розовый',mauve:'Пыльная роза',flieder:'Сиреневый',rot:'Красный',bordeaux:'Бордо',aqua:'Мятный',schwarz:'Чёрный'},fb:{nude:'Нюд',milky:'Молочная',rosa:'Розовая'},ft:{weiss:'Белый',rot:'Красный',schwarz:'Чёрный'},
+ fx:{none:'Без',chrome:'Хром',cat:'Кошачий глаз',glitzer:'Глиттер'},dz:{none:'Без',geo:'Есть'},natural:'Натуральный, без цвета',
  ax:{len:'Длина',form:'Форма',fin:'Дизайн',col:'Цвет',fb:'Основа',ft:'Кончик',fx:'Эффект',dz:'Золотые линии',tn:'Тон кожи'}}
 };
 const DE={};$$('[data-t]').forEach(el=>{DE[el.dataset.t]=el.innerHTML});$$('[data-ta]').forEach(el=>{const[a,k]=el.dataset.ta.split(':');DE[k]=el.getAttribute(a)});
@@ -1262,7 +1262,7 @@ burger.addEventListener('click',()=>{const o=document.body.classList.toggle('men
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false)}));
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -2% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 15% 0px'});
 $$('.reveal').forEach(el=>io.observe(el));
 setTimeout(()=>$$('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),2500);
 
@@ -1297,7 +1297,7 @@ function closeLb(){lb.classList.remove('open');document.body.style.overflow='';i
 const lbGo=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
 $('#lbPrev').addEventListener('click',()=>lbGo(-1));$('#lbNext').addEventListener('click',()=>lbGo(1));$('#lbClose').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbStage')closeLb()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false);burger.focus()}if(!lb.classList.contains('open'))return;if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')].filter(b=>b.offsetParent),i=f.indexOf(document.activeElement);e.preventDefault();(f[(i+(e.shiftKey?-1:1)+f.length)%f.length]||f[0]).focus()}if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
 let tx=null,ty=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))lbGo(dx<0?1:-1);tx=null});
 
@@ -3683,8 +3683,9 @@ const PREF={len:'medium',form:'mandel',fin:'farbe',col:'nude',fb:'nude',ft:'weis
 let st=Object.assign({},FRAMES.find(f=>f.n==='02')||FRAMES[0]);
 const same=(f,s,skip)=>AXES.every(a=>a===skip||f[a]===s[a]);
 function pick(ax,v){
+  if(ax==='len'&&v==='natur'){const n=FRAMES.find(f=>f.len==='natur'&&!f.fin&&f.tn===(st.tn||'T1'))||FRAMES.find(f=>f.len==='natur'&&!f.fin);if(n)return n}
   let best=null,bs=-1;
-  FRAMES.forEach(f=>{if(f[ax]!==v)return;let sc=0;AXES.forEach(a=>{if(a===ax)return;if(f[a]===st[a])sc+=W[a];else if(st[a]==null&&f[a]===PREF[a])sc+=1;else if(f[a]===PREF[a])sc+=.5});if(sc>bs){bs=sc;best=f}});
+  const S=ax==='len'&&st.len==='natur'?Object.assign({},PREF,{tn:st.tn}):st;FRAMES.forEach(f=>{if(f[ax]!==v)return;let sc=0;AXES.forEach(a=>{if(a===ax)return;if(f[a]===S[a])sc+=W[a];else if(S[a]==null&&f[a]===PREF[a])sc+=1;else if(f[a]===PREF[a])sc+=.5});if(sc>bs){bs=sc;best=f}});
   return best;
 }
 function choose(ax,v){
@@ -3722,7 +3723,7 @@ function summary(){
 }
 function render(user){
   $$('#ctrl button[data-a]').forEach(b=>{const a=b.dataset.a,v=b.dataset.v;b.setAttribute('aria-pressed',st[a]===v);
-    b.classList.toggle('adapt',st[a]!==v&&!FRAMES.some(f=>f[a]===v&&same(f,st,a)))});
+    const g=st[a]!==v&&pick(a,v);b.classList.toggle('adapt',!!g&&AXES.some(x=>x!==a&&x!=='tn'&&st[x]!==g[x]&&st[x]!=null&&g[x]!=null))});
   $('#grp-form').hidden=st.len==='natur';
   $('#grp-col').hidden=st.fin!=='farbe';
   $('#grp-fr').hidden=st.fin!=='french';
@@ -3734,20 +3735,25 @@ function render(user){
 }
 function msg(){return UI[lang].msgHead+'\n'+summary().map(([k,v])=>'• '+k+': '+v).join('\n')}
 function copy(){const t=msg();const done=()=>{const h=$('#sendHint');h.textContent=UI[lang].copied;h.classList.add('copied');clearTimeout(copy.t);copy.t=setTimeout(()=>{h.classList.remove('copied');h.innerHTML=(lang==='de'?DE:T[lang]).sendHint},4000)};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{});else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,alt);else alt();
+  function alt(){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)done();else{const h=$('#sendHint');clearTimeout(copy.t);h.style.whiteSpace='pre-line';h.style.userSelect='text';h.textContent=t}}}
 $('#copyBtn').addEventListener('click',copy);$('#sendBtn').addEventListener('click',copy);
 
 /* mobile mini preview while controls are on screen and the photo is not */
 let frVis=true,ctVis=false;const mini=$('#mini');
 let abVis=false,suVis=false;const upMini=()=>{const on=ctVis&&!frVis&&!abVis&&!suVis;mini.classList.toggle('show',on);if(on)$('#miniImg').src=curSrc||''};
 new IntersectionObserver(es=>es.forEach(e=>{abVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#about'));
-new IntersectionObserver(es=>es.forEach(e=>{suVis=e.isIntersecting;upMini()}),{threshold:.6}).observe($('#sumPic'));
+new IntersectionObserver(es=>es.forEach(e=>{suVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#sumPic'));
 new IntersectionObserver(es=>es.forEach(e=>{frVis=e.intersectionRatio>=.5;upMini()}),{threshold:.5}).observe($('#frame'));
 new IntersectionObserver(es=>es.forEach(e=>{ctVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#ctrl'));
 const _sp=showPhoto;if(curSrc)$('#sumPic').src=curSrc;showPhoto=function(){_sp();if(curSrc)$('#sumPic').src=curSrc;if(mini.classList.contains('show'))$('#miniImg').src=curSrc};
 
 /* ===== Ideen ===== */
-const cmp=$('#cmp');if(cmp){const r=cmp.querySelector('input');const up=()=>cmp.style.setProperty('--x',r.value+'%');r.addEventListener('input',up);up()}
+const cmp=$('#cmp');if(cmp){const r=cmp.querySelector('input');const up=()=>cmp.style.setProperty('--x',r.value+'%');r.addEventListener('input',up);up();
+  if(matchMedia('(pointer:coarse)').matches){let x0=null,y0=0,on=false;const mv=e=>{const b=cmp.getBoundingClientRect();r.value=Math.max(0,Math.min(100,(e.touches[0].clientX-b.left)/b.width*100));up()};
+    cmp.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;on=false},{passive:true});
+    cmp.addEventListener('touchmove',e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(!on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2)on=true;else if(Math.abs(dy)>8){x0=null;return}}if(on){e.preventDefault();mv(e)}},{passive:false});
+    cmp.addEventListener('touchend',()=>{x0=null;on=false},{passive:true})}}
 const hw=$('.hero .wrap'),sp=$('#strandP'),sv=$('.strand');
 function placeNail(){const n=$('.nail'),p1=$('.h-pic1'),ps=$('.h-pics');if(!n||!p1||!ps)return;const a=p1.getBoundingClientRect(),b=ps.getBoundingClientRect(),w=n.offsetWidth;n.style.left=Math.max(0,a.left-b.left-w+Math.round(w*.42)).toFixed(0)+'px';n.style.top=Math.round(a.top-b.top+a.height*.07)+'px'}
 addEventListener('resize',placeNail,{passive:true});placeNail();setTimeout(placeNail,300);if(document.fonts)document.fonts.ready.then(placeNail);
@@ -3871,6 +3877,10 @@ html[data-f="2"][data-vt=l] :is(.path,.fact,.course,.book,.look,.sum,.cout-t,.c-
 @media (max-width:860px){.sum{position:relative}.sum-pic{display:block;position:absolute;right:14px;top:14px;width:92px;height:auto;aspect-ratio:1039/1298;object-fit:cover;object-position:50% 0}.sum h3,.sum ul{margin-right:104px}.sum ul{min-height:74px;align-content:start}.note2.lx{right:116px}}
 @media (min-width:861px){.note2{display:none}}
 @media (min-width:1101px){html[lang=ru] .h-stats li:nth-child(3) span{max-width:9.6em}html[lang=ru] .h-stats li:nth-child(3) .nwd{white-space:normal}html[lang=ru] .c-ctrl{gap:9px}html[lang=ru] .grp h4{margin-bottom:5px}}
+/* 17.12 zweite Prüfung */
+.h-stats b{width:max-content;max-width:none}h2[data-t=trainH]{line-height:1.1}
+@media (min-width:861px) and (max-width:1010px){.about figure figcaption.vcap{font-size:14.5px;white-space:nowrap}html[lang=ru] .h-stats li:nth-child(3) .nwd{white-space:normal}}
+@media (min-width:861px) and (max-height:690px){.hero{padding-top:calc(var(--hh) + 8px)}h1{margin-top:8px;font-size:clamp(54px,min(8.2vw,14vh),132px)}.h-stats{margin-top:10px;margin-bottom:8px}.h-stats b{font-size:40px}.h-sub{margin-top:8px}.h-btns{margin-top:14px}}
 /* Telefon: eigene Lücken für die grossen Stücke */
 @media (max-width:860px){html[data-f] #work{padding-top:150px}html[data-f] #about{padding-top:150px}html[data-f] #training{padding-top:150px}html[data-f] footer{margin-top:150px}html[data-f] .h-pics{margin-top:var(--lueck,96px)}}
 html[data-f] .h-ki{right:max(6px,calc(var(--pad,24px) - 9px));z-index:2;padding:5px 9px;border-radius:999px;background:rgba(18,16,21,.82);color:#e9e6e8}
