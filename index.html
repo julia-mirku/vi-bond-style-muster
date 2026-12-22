@@ -1162,7 +1162,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ================= i18n ================= */
 const T={
 en:{mapGo:'Open in Google Maps',mapAria:'Open Zurich in Google Maps',vikCap:'Viktoria Bondaleeva · Zurich',nav1:'Work',nav2:'Design a set',nav3:'About Viktoria',nav4:'Training',nav5:'Book',
-eyebrow:'Nail Artist · Zurich',vwL:'Choose a version',vwD:'Dark',vwG:'Grey',vwI:'Ideas',vwOn:'On',vwOff:'Off',heroKi:'Mood image (AI)',altCmp:'The same hand: classic nude on the left, creative chrome on the right (AI visual)',cmpAria:'Classic – Creative',ki:'AI visual',lookH:'The complete look: <em>nails, hair, face art</em>',lookTx:'For photo shoots and special occasions, Viktoria also does braids and face art.<br>Send her a direct message and ask about the complete look.',gift:'Looking for a gift? Ask Viktoria about a gift voucher.',lookBtn:'Ask about the complete look',city:'Zurich',mapCity:'Zurich',mapLake:'Lake Zurich',ariaNav:'Navigation',ariaFilter:'Filter',ariaGallery:'Gallery',st2h:'1st',chBb:'Baby boomer',chPedi:'Pedicure',fArt:'Nail art',faceArt:'Face art',st1:'years in nail&nbsp;artistry',st2:'place · Molfar Beauty Forum 2019',st3h:'Courses',st3:'for nail pros: basics &amp;&nbsp;advanced',
+eyebrow:'Nail Artist · Zurich',vwL:'Choose a version',vwD:'Dark',vwG:'Grey',vwI:'Ideas',vwOn:'On',vwOff:'Off',heroKi:'Illustration (AI)',altCmp:'The same hand: classic nude on the left, creative chrome on the right (AI visual)',cmpAria:'Classic – Creative',ki:'AI visual',lookH:'The complete look: <em>nails, hair, face art</em>',lookTx:'For photo shoots and special occasions, Viktoria also does braids and face art.<br>Send her a direct message and ask about the complete look.',gift:'Looking for a gift? Ask Viktoria about a gift voucher.',lookBtn:'Ask about the complete look',city:'Zurich',mapCity:'Zurich',mapLake:'Lake Zurich',ariaNav:'Navigation',ariaFilter:'Filter',ariaGallery:'Gallery',st2h:'1st',chBb:'Baby boomer',chPedi:'Pedicure',fArt:'Nail art',faceArt:'Face art',st1:'years in nail&nbsp;artistry',st2:'place · Molfar Beauty Forum 2019',st3h:'Courses',st3:'for nail pros: basics &amp;&nbsp;advanced',
 heroSub:'Manicure, nail design and training in Zurich — from classic nudes to couture stilettos',ctaBook:'Book via Instagram',ctaSet:'Design your own set',
 k1:'First, the big question',pathsH:'Classic — or something <em>more interesting?</em>',both:'‘I love both.’',
 classic:'Classic',classicTx:'Nude, baby boomer, French and clean shapes — a manicure that keeps up with everyday life and still looks immaculate.',chipExpress:'Express extensions',
@@ -1231,7 +1231,7 @@ en:{len:{natur:'Short & natural',kurz:'Short',medium:'Medium',lang:'Long',xl:'Ex
  fx:{none:'None',chrome:'Chrome',cat:'Cat eye',glitzer:'Glitter'},dz:{none:'No',geo:'Yes'},natural:'Natural, no colour',
  ax:{len:'Length',form:'Shape',fin:'Design',col:'Colour',fb:'Base',ft:'Tip',fx:'Effect',dz:'Gold lines',tn:'Skin tone'}},
 ru:{len:{natur:'Короткая натуральная',kurz:'Короткая',medium:'Средняя',lang:'Длинная',xl:'Очень длинная'},form:{mandel:'Миндаль',eckig:'Квадрат'},fin:{farbe:'Однотонный',milky:'Молочный',french:'Френч',ombre:'Беби-бумер'},
- col:{nude:'Нюд',rosa:'Розовый',babyrosa:'Нежно-розовый',mauve:'Пыльная роза',flieder:'Сиреневый',rot:'Красный',bordeaux:'Бордо',aqua:'Мятный',schwarz:'Чёрный'},fb:{nude:'Нюд',milky:'Молочная',rosa:'Розовая'},ft:{weiss:'Белый',rot:'Красный',schwarz:'Чёрный'},
+ col:{nude:'Нюд',rosa:'Розовый',babyrosa:'Нежно-розовый',mauve:'Пыльная роза',flieder:'Сиреневый',rot:'Красный',bordeaux:'Бордо',aqua:'Аква',schwarz:'Чёрный'},fb:{nude:'Нюд',milky:'Молочная',rosa:'Розовая'},ft:{weiss:'Белый',rot:'Красный',schwarz:'Чёрный'},
  fx:{none:'Нет',chrome:'Хром',cat:'Кошачий глаз',glitzer:'Глиттер'},dz:{none:'Нет',geo:'Есть'},natural:'Натуральный, без цвета',
  ax:{len:'Длина',form:'Форма',fin:'Дизайн',col:'Цвет',fb:'Основа',ft:'Кончик',fx:'Эффект',dz:'Золотые линии',tn:'Тон кожи'}}
 };
@@ -3793,11 +3793,16 @@ $('#copyBtn').addEventListener('click',copy);$('#sendBtn').addEventListener('cli
 
 /* mobile mini preview while controls are on screen and the photo is not */
 let frVis=true,ctVis=false;const mini=$('#mini');
-let abVis=false,suVis=false;const upMini=()=>{const on=ctVis&&!frVis&&!abVis&&!suVis;mini.classList.toggle('show',on)};
-new IntersectionObserver(es=>es.forEach(e=>{abVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#about'));
-new IntersectionObserver(es=>es.forEach(e=>{suVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#sumPic'));
-new IntersectionObserver(es=>es.forEach(e=>{frVis=e.intersectionRatio>=.5;upMini()}),{threshold:.5}).observe($('#frame'));
-new IntersectionObserver(es=>es.forEach(e=>{ctVis=e.isIntersecting;upMini()}),{threshold:0}).observe($('#ctrl'));
+/* 22.12: Mini an, sobald die Nägel (12–62 % der Bildhöhe) aus dem Bild sind; aus, wenn das Foto in «Ihr Set» fast ganz zu sehen ist; Platz unten oder oben rechts, wo kein Knopf liegt */
+let mOn=false,mTop=false,mRaf=0;const MW=()=>mini.getBoundingClientRect().width||92;
+const sicht=(t,b,hb,V)=>b>t?Math.max(0,Math.min(b,V)-Math.max(t,hb))/(b-t):0;
+const belegt=R=>[...document.querySelectorAll('#ctrl button,.sum a,.sum button')].some(e=>{if(!e.offsetWidth)return false;const r=e.getBoundingClientRect();return Math.min(r.right,R[2])-Math.max(r.left,R[0])>-4&&Math.min(r.bottom,R[3])-Math.max(r.top,R[1])>-4});
+const upMini=()=>{mRaf=0;const V=innerHeight,W=document.documentElement.clientWidth,hb=Math.max(0,$('#top').getBoundingClientRect().bottom),f=$('#frame').getBoundingClientRect(),c=$('#ctrl').getBoundingClientRect(),s=$('#sumPic').getBoundingClientRect(),ab=$('#about').getBoundingClientRect().top<V;
+const nf=sicht(f.top+.12*f.height,f.top+.62*f.height,hb,V),sf=sicht(s.top,s.bottom,hb,V),cv=c.bottom>hb&&c.top<V;
+const on=W<=860&&cv&&!ab&&(mOn?nf<.95&&sf<.9:nf<.85&&sf<.75);
+if(on){const w=MW(),h=w*1298/1039,g=parseFloat(getComputedStyle(mini).right)||12,u=[W-g-w,V-g-h,W-g,V-g],o=[W-g-w,hb+g,W-g,hb+g+h];const bu=belegt(u),bo=belegt(o);if(mTop?bo&&!bu:bu&&!bo)mTop=!mTop;mini.style.transform=mTop?'translateY('+(o[1]-u[1])+'px)':''}
+if(on!==mOn){mOn=on;mini.classList.toggle('show',on)}};
+const mPlan=()=>{if(!mRaf)mRaf=requestAnimationFrame(upMini)};addEventListener('scroll',mPlan,{passive:true});addEventListener('resize',mPlan);mPlan();
 
 /* ===== Ideen ===== */
 const cmp=$('#cmp');if(cmp){const r=cmp.querySelector('input');const up=()=>cmp.style.setProperty('--x',r.value+'%');r.addEventListener('input',up);up();
@@ -3942,6 +3947,7 @@ html[data-f][data-vt=l] .h-ki{background:rgba(240,240,243,.9);color:#3a3740}
 @media (max-width:700px){.lb-prev,.lb-next{bottom:-106px}}
 @media (max-width:1180px){.nav{position:absolute;inset:100% 0 auto 0}}
 @media (max-width:400px){.btn{padding-top:9px;padding-bottom:9px;line-height:1.3}}
+@media (max-width:380px){.mini{width:72px;right:8px;bottom:8px}}
 @media (max-width:340px){.mini{width:60px;right:6px;bottom:6px}}
 
 /* 22.12 Hover ohne Flackern: Knopf hebt sich 2px, Fläche darunter bleibt aktiv */:is(.btn,.ig){position:relative}:is(.btn,.ig):is(:hover,:focus-visible)::after{content:'';position:absolute;left:0;right:0;top:0;bottom:-4px}</style>
