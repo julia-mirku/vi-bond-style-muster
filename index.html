@@ -881,7 +881,7 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
 /* 20.12 Julia: Technik-Plaketten ohne Anheben, Querformat ohne Variantenleiste */#training .chip,#training .chip:is(:hover,:active,:focus-within){translate:none!important;transform:none!important;box-shadow:none!important;cursor:default}@media (orientation:landscape) and (max-height:500px){:root{--vb:0px;--hh:64px}.vw-bar{display:none}}
 /* 21.12 Fotowechsel ohne Aufhellen */.car-track{transition:none!important}.tile .alt{position:absolute;inset:0;display:block;pointer-events:none}.tile .alt canvas{position:absolute;inset:0;width:100%;height:100%}
 </style>
-</head>
+<style id="fuss-22-12">html body footer{padding:8px 0!important}@media(max-width:860px){html body footer{padding:14px 0!important}html body footer .wrap{row-gap:4px}html body footer .f-row .cr a{white-space:nowrap}}</style></head>
 <body>
 
 <div class="vw-bar" role="group" aria-label="Variante">
@@ -1264,6 +1264,12 @@ const top=$('#top');const onS=()=>top.classList.toggle('scrolled',scrollY>10);ad
 const burger=$('#burger');
 burger.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o)});
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false)}));
+/* 22.12 Menü schliesst auch beim Tippen daneben und beim Scrollen */
+(()=>{const offen=()=>document.body.classList.contains('menu-open'),zu=()=>{document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false)};let y0=0,schluck=false;
+burger.addEventListener('click',()=>{y0=scrollY});
+document.addEventListener('pointerdown',e=>{schluck=false;if(!offen()||e.target.closest('#nav,#burger'))return;schluck=!e.target.closest('#top');zu()},true);
+document.addEventListener('click',e=>{if(schluck&&e.detail){schluck=false;e.preventDefault();e.stopPropagation()}},true);
+addEventListener('scroll',()=>{if(offen()&&Math.abs(scrollY-y0)>8)zu()},{passive:true})})();
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 15% 0px'});
