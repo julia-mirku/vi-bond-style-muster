@@ -881,7 +881,14 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
 /* 20.12 Julia: Technik-Plaketten ohne Anheben, Querformat ohne Variantenleiste */#training .chip,#training .chip:is(:hover,:active,:focus-within){translate:none!important;transform:none!important;box-shadow:none!important;cursor:default}@media (orientation:landscape) and (max-height:500px){:root{--vb:0px;--hh:64px}.vw-bar{display:none}}
 /* 21.12 Fotowechsel ohne Aufhellen */.car-track{transition:none!important}.tile .alt{position:absolute;inset:0;display:block;pointer-events:none}.tile .alt canvas{position:absolute;inset:0;width:100%;height:100%}
 </style>
-<style id="fuss-22-12">html body footer{padding:8px 0!important}@media(max-width:860px){html body footer{padding:14px 0!important}html body footer .wrap{row-gap:4px}html body footer .f-row .cr a{white-space:nowrap}}</style></head>
+<style id="fuss-22-12">html body footer{padding:8px 0!important}@media(max-width:860px){html body footer{padding:14px 0!important}html body footer .wrap{row-gap:4px}html body footer .f-row .cr a{white-space:nowrap}}</style><style id="recht-22-12">/* 22.12: Impressum und Datenschutz im Fuss, Fenster in den Farben der Seite */
+footer .recht{display:flex;gap:4px 16px}footer .recht button{border:0;background:none;padding:0;margin:0;font:inherit;color:var(--tx);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;min-height:36px}footer .recht button:hover{opacity:.75}
+.rdlg{margin:auto;border:1px solid rgba(160,162,170,.35);border-radius:12px;background:var(--bg);color:var(--tx);padding:24px 24px 20px;width:min(92vw,480px);max-height:84vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.45)}.rdlg::backdrop{background:rgba(8,7,10,.7)}
+.rdlg h2{font:italic 400 28px/1.15 var(--serif);margin:0 0 12px}.rdlg p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--tx)}
+@media (max-width:860px){html body footer .f-row{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;column-gap:16px}html body footer .f-row>span:first-child,html body footer .f-row>.cr{flex-basis:100%}}
+.rdlg .rzu{margin-top:6px;border:1px solid var(--tx);background:none;color:var(--tx);border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer;min-height:42px}.rdlg .rzu:hover{background:var(--tx);color:var(--bg)}
+@media (min-width:861px){html body footer .wrap{flex-wrap:nowrap}html body footer .f-row{flex:1 1 0;min-width:0;justify-content:flex-end;row-gap:0;column-gap:18px}html body footer .f-row a,html body footer .recht button{min-height:0;line-height:22px}}
+</style></head>
 <body>
 
 <div class="vw-bar" role="group" aria-label="Variante">
@@ -1144,6 +1151,7 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
     <div class="f-row">
       <span data-t="fLine">Viktoria Bondaleeva · Nail Artist · Zürich</span>
       <a href="https://www.instagram.com/vi_bond_style/" target="_blank" rel="noopener">Instagram @vi_bond_style</a>
+      <nav class="recht" aria-label="Rechtliches"><button type="button" data-auf="imp">Impressum</button><button type="button" data-auf="dat">Datenschutz</button></nav>
       <span class="cr" data-t="credit">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <span class="nw">nur zur Ansicht</span> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span>
     </div>
   </div>
@@ -4142,5 +4150,23 @@ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);els
 .other:hover::after{content:"";position:absolute;inset:0 0 -7px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
 }
 </style>
+<dialog class="rdlg" id="imp" aria-labelledby="imp-t"><h2 id="imp-t"></h2><div class="rt"></div><button class="rzu" type="button"></button></dialog>
+<dialog class="rdlg" id="dat" aria-labelledby="dat-t"><h2 id="dat-t"></h2><div class="rt"></div><button class="rzu" type="button"></button></dialog>
+<script>/* 22.12 Impressum/Datenschutz: Texte in drei Sprachen, folgen der Sprachwahl */(function(){var D=document;
+var R={de:{nav:'Rechtliches',imp:'Impressum',dat:'Datenschutz',zu:'Schliessen',
+ impT:['Diese Vorschau ist ein Entwurf von Webstudio Mirku, info@webstudio-mirku.ch, und nicht die offizielle Website von Vi Bond Style.','Gezeigt wird: Vi Bond Style, Viktoria Bondaleeva, Nail Artist in Zürich. Instagram @vi_bond_style.','Arbeiten, Porträt und Angaben: öffentliches Instagram-Profil @vi_bond_style. Die Fotos im Konfigurator sind Beispiele. Mit «KI» markierte Bilder sind Illustrationen.'],
+ datT:['Diese Vorschau ist ein Entwurf von Webstudio Mirku. Beim Aufruf speichert der Anbieter GitHub die IP-Adresse. Die Schriften kommen von Google Fonts, dabei erhält auch Google die IP-Adresse.','Die Seite setzt keine Cookies. Die gewählte Sprache bleibt nur in Ihrem Browser gespeichert. «Text kopieren» legt den Text nur in Ihre Zwischenablage.','Ein Klick auf Instagram, «Dieses Set an Viktoria senden» oder die Karte öffnet Instagram oder Google Maps.']},
+en:{nav:'Legal',imp:'Legal notice',dat:'Privacy',zu:'Close',
+ impT:['This preview is a draft by Webstudio Mirku, info@webstudio-mirku.ch, and not the official website of Vi Bond Style.','Shown here: Vi Bond Style, Viktoria Bondaleeva, nail artist in Zurich. Instagram @vi_bond_style.','Work, portrait and details: the public Instagram profile @vi_bond_style. The photos in the configurator are examples. Images marked “AI” are illustrations.'],
+ datT:['This preview is a draft by Webstudio Mirku. When you open it, the host GitHub stores your IP address. The fonts come from Google Fonts, so Google also receives your IP address.','The site sets no cookies. Your chosen language is stored only in your browser. “Copy text” only puts the text on your clipboard.','A click on Instagram, “Send this set to Viktoria” or the map opens Instagram or Google Maps.']},
+ru:{nav:'Правовая информация',imp:'Правовая информация',dat:'Защита данных',zu:'Закрыть',
+ impT:['Это проект сайта от Webstudio Mirku, info@webstudio-mirku.ch, а не официальный сайт Vi Bond Style.','На сайте: Vi Bond Style, Виктория Бондалеева, мастер маникюра в Цюрихе. Instagram @vi_bond_style.','Работы, портрет и сведения: открытый профиль Instagram @vi_bond_style. Фото в конструкторе служат примерами. Изображения с пометкой «ИИ» являются иллюстрациями.'],
+ datT:['Это проект сайта от Webstudio Mirku. При открытии хостинг GitHub сохраняет IP-адрес. Шрифты загружаются с Google Fonts, поэтому IP-адрес получает и Google.','Сайт не ставит cookies. Выбранный язык хранится только в вашем браузере. «Скопировать текст» кладёт текст только в ваш буфер обмена.','Нажатие на Instagram, «Отправить сет Виктории» или карту открывает Instagram или Google Maps.']}};
+function esc(t){var e=D.createElement('p');e.textContent=t;return e.outerHTML}
+function setzen(){var l=R[D.documentElement.lang]||R.de;var n=D.querySelector('footer .recht');if(n){n.setAttribute('aria-label',l.nav);n.children[0].textContent=l.imp;n.children[1].textContent=l.dat}
+[['imp',l.imp,l.impT],['dat',l.dat,l.datT]].forEach(function(a){var d=D.getElementById(a[0]);d.querySelector('h2').textContent=a[1];d.querySelector('.rt').innerHTML=a[2].map(esc).join('');d.querySelector('.rzu').textContent=l.zu})}
+setzen();new MutationObserver(setzen).observe(D.documentElement,{attributes:true,attributeFilter:['lang']});
+[].forEach.call(D.querySelectorAll('[data-auf]'),function(b){b.addEventListener('click',function(){var d=D.getElementById(b.getAttribute('data-auf'));if(d.showModal)d.showModal();else d.setAttribute('open','')})});
+[].forEach.call(D.querySelectorAll('.rdlg'),function(d){function zu(){if(d.close)d.close();else d.removeAttribute('open')}d.querySelector('.rzu').addEventListener('click',zu);d.addEventListener('click',function(e){if(e.target===d)zu()})})})();</script>
 </body>
 </html>
