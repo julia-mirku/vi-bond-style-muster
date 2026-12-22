@@ -71,9 +71,9 @@ h2 em{font-style:italic}
 .menu-open .burger i::before{transform:translateY(6px) rotate(45deg)}
 .menu-open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
 @media (max-width:1180px){
-  .nav{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;background:var(--bg);backdrop-filter:blur(14px);padding:8px var(--pad) 22px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  .nav{position:fixed;inset:var(--hh) 0 auto 0;flex-direction:column;gap:0;background:var(--bg);backdrop-filter:blur(14px);padding:8px var(--pad) 22px;transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility 0s .25s}
   .nav a{font:400 26px/1 var(--serif);padding:14px 0}
-  .menu-open .nav{opacity:1;transform:none;pointer-events:auto}
+  .menu-open .nav{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .25s,transform .25s,visibility 0s}
   .burger{display:inline-flex}
   .tools{margin-left:auto}
 }
@@ -136,7 +136,7 @@ h1 .l2{font-style:italic;padding-left:.42em}
 .filters button{font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:#d9d2d0;transition:all .2s}
 .filters button:hover{border-color:rgba(240,234,231,.3)}
 .filters button[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-.filters sup{font-size:10px;margin-left:3px;opacity:.6}
+.filters sup{font-size:10px;margin-left:3px;opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
 .tile{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--s1);display:block;width:100%}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .5s}
@@ -678,7 +678,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 26%,#000 52%),linear-gradient(180deg,#000 72%,transparent 100%);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 26%,#000 52%),linear-gradient(180deg,#000 72%,transparent 100%);mask-composite:intersect}
 .h-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,16,.55) 0,rgba(14,13,16,.18) 60%,rgba(14,13,16,0) 100%)}
-.h-ki{position:absolute;right:var(--pad,24px);bottom:6px;z-index:1;font:500 10.5px/1 var(--sans);letter-spacing:.08em;color:rgba(240,234,231,.5)}
+.h-ki{position:absolute;right:var(--pad,24px);bottom:6px;z-index:1;font:500 10.5px/1 var(--sans);letter-spacing:.08em;color:rgba(240,234,231,.72)}
 .h-eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:12px}
 .h-pic1 .h-main,.h-pic2{box-shadow:0 40px 80px -30px rgba(0,0,0,.85)}
 @media (max-width:860px){
@@ -750,7 +750,7 @@ html[lang=ru] h2[data-t=trainH]{max-width:none}
 
 .h-scene{background-image:url(img/hero_scene_light.webp)}
 .h-scene::after{background:linear-gradient(90deg,rgba(236,236,239,.6) 0,rgba(236,236,239,.15) 60%,rgba(236,236,239,0) 100%)}
-.h-ki{color:rgba(28,26,31,.55)}
+.h-ki{color:rgba(28,26,31,.75)}
 .h-pic1 .h-main,.h-pic2{box-shadow:0 40px 80px -34px rgba(40,30,40,.45)}
 @media (max-width:860px){.h-scene{background-image:url(img/hero_scene_light_s.webp)}.h-scene::after{background:linear-gradient(180deg,rgba(236,236,239,.5) 0,rgba(236,236,239,.66) 60%,rgba(236,236,239,.2) 100%)}}
 
@@ -833,7 +833,7 @@ html.ideas .sw.bottles button[aria-pressed="true"]::before{background:#1c1a1f}
 :is(.sum,.cout-t,.c-ctrl,.c-stage,.car,.map):is(:hover,:focus-within){border-color:rgba(28,26,31,.22)}
 .chip:is(:hover,:active){border-color:#5f5a63;color:#1c1a1f;background:rgba(28,26,31,.05)}
 .h-stats li:is(:hover,:active){border-top-color:#5f5a63}.h-stats li:hover strong{color:#000}
-.lb-btn:hover{background:rgba(255,255,255,.85)}
+.lb-btn:hover{background:rgba(255,255,255,.85);color:#1c1a1f}
 .lang button:hover,.vw-a:hover{background-color:rgba(28,26,31,.08)}
 .lang button[aria-pressed="true"]:hover,.vw-a[aria-pressed="true"]:hover{background-color:#1c1a1f}
 .map-go{background:rgba(255,255,255,.85);color:#3c3a40;border-color:rgba(28,26,31,.2)}
@@ -3733,18 +3733,25 @@ const TNC={T1:'#efd2bf',T2:'#ddb293',T3:'#c08d68',T4:'#8f6146',T5:'#5f3f2c'};
 const W={tn:300,len:64,form:48,fin:40,col:32,fx:24,dz:16,fb:12,ft:12};
 const PREF={len:'medium',form:'mandel',fin:'farbe',col:'nude',fb:'nude',ft:'weiss',fx:'none',dz:'none'};
 let st=Object.assign({},FRAMES.find(f=>f.n==='02')||FRAMES[0]);
+/* 22.12: was gerade nicht sichtbar ist (Farbe bei French, Form bei «Kurz & natürlich» …), bleibt gemerkt und kommt zurück */
+const gemerkt=Object.assign({},PREF);
+const jetzt=()=>{const e=Object.assign({},st);if(!e.fin)e.fx=e.dz=null;return e};
+const stand=()=>{const e=jetzt();AXES.forEach(a=>{if(e[a]==null&&gemerkt[a]!=null)e[a]=gemerkt[a]});return e};
+const merke=()=>{const e=jetzt();AXES.forEach(a=>{if(e[a]!=null)gemerkt[a]=e[a]})};
+const anders=(ax,f)=>{const s=stand();return AXES.filter(a=>a!==ax&&a!=='tn'&&s[a]!==f[a]&&s[a]!=null&&f[a]!=null)};
 const same=(f,s,skip)=>AXES.every(a=>a===skip||f[a]===s[a]);
 function pick(ax,v){
   if(ax==='len'&&v==='natur'){const n=FRAMES.find(f=>f.len==='natur'&&!f.fin&&f.tn===(st.tn||'T1'))||FRAMES.find(f=>f.len==='natur'&&!f.fin);if(n)return n}
   let best=null,bs=-1;
-  const S=ax==='len'&&st.len==='natur'?Object.assign({},PREF,{tn:st.tn}):st;FRAMES.forEach(f=>{if(f[ax]!==v)return;let sc=0;AXES.forEach(a=>{if(a===ax)return;if(f[a]===S[a])sc+=W[a];else if(S[a]==null&&f[a]===PREF[a])sc+=1;else if(f[a]===PREF[a])sc+=.5});if(sc>bs){bs=sc;best=f}});
+  const S=ax==='len'&&st.len==='natur'?stand():jetzt();FRAMES.forEach(f=>{if(f[ax]!==v)return;let sc=0;AXES.forEach(a=>{if(a===ax)return;if(f[a]===S[a])sc+=W[a];else if(S[a]==null&&f[a]===gemerkt[a])sc+=1;else if(f[a]===PREF[a])sc+=.5});if(sc>bs){bs=sc;best=f}});
   return best;
 }
 function choose(ax,v){
   if(st[ax]===v){if(curSrc===null)showPhoto();return}
   const f=pick(ax,v);if(!f)return;
-  const changed=AXES.filter(a=>a!==ax&&a!=='tn'&&st[a]!==f[a]&&st[a]!=null&&f[a]!=null);
-  st=Object.assign({},f);render(true);
+  const changed=anders(ax,f),hin=$('#sendHint'),altText=msg();
+  clearTimeout(choose.t);['#note','#note2'].forEach(s=>$(s).classList.remove('on'));
+  merke();st=Object.assign({},f);render(true);if(hin.textContent===altText)hin.textContent=msg();
   if(changed.length){const n=$('#note');n.textContent=UI[lang].adj+changed.map(a=>L[lang].ax[a]+': '+lbl(a,st[a])).join(', ');const m=$('#note2');m.textContent=n.textContent;m.classList.toggle('lx',mini.classList.contains('show'));m.classList.toggle('on',!frVis);n.classList.add('on');clearTimeout(choose.t);choose.t=setTimeout(()=>{n.classList.remove('on');m.classList.remove('on')},4200)}
 }
 const lbl=(a,v)=>a==='tn'?UI[lang].tones[+v.slice(1)-1]:(L[lang][a]&&L[lang][a][v])||v;
@@ -3775,7 +3782,7 @@ function summary(){
 }
 function render(user){
   $$('#ctrl button[data-a]').forEach(b=>{const a=b.dataset.a,v=b.dataset.v;b.setAttribute('aria-pressed',st[a]===v);
-    const g=st[a]!==v&&pick(a,v);b.classList.toggle('adapt',!!g&&AXES.some(x=>x!==a&&x!=='tn'&&st[x]!==g[x]&&st[x]!=null&&g[x]!=null))});
+    const g=st[a]!==v&&pick(a,v);b.classList.toggle('adapt',!!g&&anders(a,g).length>0)});
   $('#grp-form').hidden=st.len==='natur';
   $('#grp-col').hidden=st.fin!=='farbe';
   $('#grp-fr').hidden=st.fin!=='french';
@@ -3793,6 +3800,7 @@ $('#copyBtn').addEventListener('click',copy);$('#sendBtn').addEventListener('cli
 
 /* mobile mini preview while controls are on screen and the photo is not */
 let frVis=true,ctVis=false;const mini=$('#mini');
+new IntersectionObserver(es=>es.forEach(e=>{frVis=e.intersectionRatio>=.5}),{threshold:.5}).observe($('#frame'));
 /* 22.12: Mini an, sobald die Nägel (12–62 % der Bildhöhe) aus dem Bild sind; aus, wenn das Foto in «Ihr Set» fast ganz zu sehen ist; Platz unten oder oben rechts, wo kein Knopf liegt */
 let mOn=false,mTop=false,mRaf=0;const MW=()=>mini.getBoundingClientRect().width||92;
 const sicht=(t,b,hb,V)=>b>t?Math.max(0,Math.min(b,V)-Math.max(t,hb))/(b-t):0;
