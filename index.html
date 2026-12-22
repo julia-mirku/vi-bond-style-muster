@@ -1008,7 +1008,7 @@ html body .carw>#carPrev{left:0}html body .carw>#carNext{right:0}
     <p class="lead reveal" data-t="setLead">Länge, Form, Design, Farbe, Effekt: Sie wählen, das Foto zeigt das Set.<br>Das Ergebnis schicken Sie Viktoria direkt auf Instagram.</p>
     <div class="cfg reveal">
       <div class="c-stage"><div class="frame" id="frame">
-          <img id="phA" alt="Beispielfoto des gewählten Sets" src="https://julia-mirku.github.io/custom-nails/img/set_02.webp" width="520" height="650">
+          <img id="phA" alt="Beispielfoto des gewählten Sets" src="img/nagel/set_02.webp" width="520" height="650">
           <img id="phB" alt="" style="opacity:0">
           <div class="note" id="note" aria-live="polite"></div>
         </div></div>
@@ -1239,6 +1239,7 @@ const DE={};$$('[data-t]').forEach(el=>{DE[el.dataset.t]=el.innerHTML});$$('[dat
 let lang='de';
 function setLang(l){
   lang=l;document.documentElement.lang=l;
+  ['#note','#note2'].forEach(s=>{const n=document.querySelector(s);if(n)n.classList.remove('on')});
   const D=l==='de'?DE:T[l];
   $$('[data-t]').forEach(el=>{const k=el.dataset.t,v=D[k]!=null?D[k]:DE[k];if(v!=null)el.innerHTML=v});
   $$('[data-ta]').forEach(el=>{const[a,k]=el.dataset.ta.split(':');const v=D[k]!=null?D[k]:DE[k];if(v!=null)el.setAttribute(a,v)});
@@ -1552,7 +1553,7 @@ const FR={natur:'11',
  'kurz|eckig|farbe|flieder|none|||geo|T3':'k_kurz-eckig-geo-flieder_T3.webp',
  'kurz|eckig|farbe|flieder|none|||geo|T4':'k_kurz-eckig-geo-flieder_T4.webp',
  'kurz|eckig|farbe|flieder|none|||geo|T5':'k_kurz-eckig-geo-flieder_T5.webp',
- 'kurz|eckig|farbe|mauve|none|||geo':'c_kurz-eckig-geo-mauve.webp',
+ 'kurz|eckig|farbe|mauve|none|||geo':'c_kurz-eckig-geo-mauve_vb1.webp',
  'kurz|eckig|farbe|mauve|none|||geo|T2':'k_kurz-eckig-geo-mauve_T2.webp',
  'kurz|eckig|farbe|mauve|none|||geo|T3':'k_kurz-eckig-geo-mauve_T3.webp',
  'kurz|eckig|farbe|mauve|none|||geo|T4':'k_kurz-eckig-geo-mauve_T4.webp',
@@ -2062,7 +2063,7 @@ const FR={natur:'11',
  'xl|eckig|farbe|rot|none|||geo|T3':'k_xl-eckig-geo-rot_T3.webp',
  'xl|eckig|farbe|rot|none|||geo|T4':'k_xl-eckig-geo-rot_T4.webp',
  'xl|eckig|farbe|rot|none|||geo|T5':'k_xl-eckig-geo-rot_T5.webp',
- 'xl|eckig|farbe|schwarz|none|||geo':'c_xl-eckig-geo-schwarz.webp',
+ 'xl|eckig|farbe|schwarz|none|||geo':'c_xl-eckig-geo-schwarz_vb1.webp',
  'xl|eckig|farbe|schwarz|none|||geo|T2':'k_xl-eckig-geo-schwarz_T2.webp',
  'xl|eckig|farbe|schwarz|none|||geo|T3':'k_xl-eckig-geo-schwarz_T3.webp',
  'xl|eckig|farbe|schwarz|none|||geo|T4':'k_xl-eckig-geo-schwarz_T4.webp',
@@ -3713,9 +3714,9 @@ const FR={natur:'11',
  'kurz|eckig|farbe|rosa|none':'c_kurz-eckig-rosa_v3.webp',
  'kurz|mandel|farbe|nude|none':'01','medium|mandel|farbe|nude|none':'02','lang|mandel|farbe|nude|none':'03','xl|mandel|farbe|nude|none':'04','medium|eckig|farbe|nude|none':'05','kurz|eckig|farbe|nude|none':'22','lang|eckig|farbe|nude|none':'23','xl|eckig|farbe|nude|none':'24',
  'medium|mandel|milky|-|none':'06','medium|mandel|french|-|none|nude|weiss':'07','medium|mandel|ombre|-|none':'08',
- 'medium|mandel|farbe|mauve|cat':'09','medium|mandel|farbe|nude|chrome':'10','medium|mandel|farbe|nude|glitzer':'18',
+ 'medium|mandel|farbe|mauve|cat':'09','medium|mandel|farbe|nude|chrome':'set_10_vb1.webp','medium|mandel|farbe|nude|glitzer':'set_18_vb1.webp',
  'medium|mandel|farbe|rot|none':'c_medium-mandel-rot.webp','medium|mandel|farbe|bordeaux|none':'13','medium|mandel|farbe|rosa|none':'14','medium|mandel|farbe|schwarz|none':'15','medium|mandel|farbe|flieder|none':'16','medium|mandel|farbe|aqua|none':'17'};
-const SRC=n=>IMG+(n.includes('.')?n:'set_'+n+'.webp');
+const SRC=n=>(/_T[2-5]/.test(n)?IMG:'img/nagel/')+(n.includes('.')?n:'set_'+n+'.webp'); /* 22.12: sichtbare Fotos aus eigener Kopie */
 const AXES=['len','form','fin','col','fb','ft','fx','dz','tn'];
 const FRAMES=Object.entries(FR).map(([k,n])=>{
   if(k==='natur'||/^natur\|T\d$/.test(k))return {len:'natur',form:null,fin:null,col:null,fb:null,ft:null,fx:'none',dz:'none',tn:k==='natur'?'T1':k.split('|')[1],n};
@@ -3740,7 +3741,7 @@ function pick(ax,v){
   return best;
 }
 function choose(ax,v){
-  if(st[ax]===v)return;
+  if(st[ax]===v){if(curSrc===null)showPhoto();return}
   const f=pick(ax,v);if(!f)return;
   const changed=AXES.filter(a=>a!==ax&&a!=='tn'&&st[a]!==f[a]&&st[a]!=null&&f[a]!=null);
   st=Object.assign({},f);render(true);
@@ -3758,7 +3759,7 @@ function buildCtrl(){
 let curSrc=null,tok=0;const front=$('#phA');
 var showPhoto=function(){
   const src=SRC(st.n);if(src===curSrc)return;curSrc=src;const my=++tok;
-  const stop=()=>my!==tok;ladeBild(src,u=>{blende(front,u,stop,()=>{});[$('#sumPic'),$('#miniImg')].forEach(b=>{if(!b)return;if(!b.getAttribute('src'))b.src=u;else blende(b,u,stop,ov=>{ov.className=b.className;if(b.id==='miniImg')ov.style.cssText+=';position:absolute;inset:0'})})},stop);
+  const stop=()=>my!==tok;ladeBild(src,u=>{blende(front,u,stop,()=>{});[$('#sumPic'),$('#miniImg')].forEach(b=>{if(!b)return;if(!b.getAttribute('src'))b.src=u;else blende(b,u,stop,ov=>{ov.className=b.className;if(b.id==='miniImg')ov.style.cssText+=';position:absolute;inset:0'})})},stop,()=>{if(!stop())curSrc=null});
 }
 function summary(){
   const D=L[lang],r=[];
